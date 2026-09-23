@@ -1,0 +1,14 @@
+# GitHub Pages serves only the static website and brand assets.
+# Keep development tooling and review evidence out of the published site.
+exclude:
+  - README.md
+  - docs
+  - scripts
+  - drafts
+  - node_modules
+  - package.json
+  - package-lock.json
+  - .qa
+  - .claude
+  - .agents
+  - .codex

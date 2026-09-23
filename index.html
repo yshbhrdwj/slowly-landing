@@ -1,603 +1,709 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#111110" />
-
-  <title>Slowly — Don&rsquo;t quit. Just shrink it.</title>
-  <meta name="description" content="Workouts and meals that adapt to your worst days so you never have to quit. A capacity-first wellness app. Anti-streak, anti-shame, anti-transformation. Made slowly, in Bangalore." />
-
-  <link rel="canonical" href="https://slowly.app/" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://slowly.app/" />
-  <meta property="og:title" content="Slowly — Don't quit. Just shrink it." />
-  <meta property="og:description" content="A capacity-first wellness app. No streaks, no scores, no red days. The plan shrinks to your week, and welcomes you back without shame." />
-  <meta property="og:image" content="https://slowly.app/assets/aperture-mark.svg" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="icon" type="image/svg+xml" href="assets/favicon-tide.svg" />
-  <link rel="apple-touch-icon" href="assets/aperture-mark.svg" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" />
-
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <a class="skip-link" href="#hero">Skip to content</a>
-
-  <header class="page-header" role="banner">
-    <a href="/" class="brand" aria-label="Slowly, home">
-      <span class="brand__wordmark">slowly<span class="brand__period">.</span></span>
-    </a>
-    <nav class="page-nav" aria-label="Primary">
-      <a href="#engine">How it works</a>
-      <a href="#three-months">The letter</a>
-      <a href="#waitlist" class="nav-cta">Join the beta</a>
-    </nav>
-  </header>
-
-  <main id="content">
-
-    <!-- ───────────────────────────────────────── HERO ────────────────────────── -->
-    <section id="hero" class="hero">
-      <div class="hero__meta" aria-hidden="true">
-        <span class="marg">§ 01 &nbsp;·&nbsp; Opening</span>
-        <span class="marg">v6 — beta</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Slowly | Health, at your pace</title>
+    <meta
+      name="description"
+      content="Movement, meals, water, and rest. Slowly brings your daily health routine into one personal plan, with familiar food and encouragement from family."
+    />
+    <link rel="canonical" href="https://slowly.health/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://slowly.health/" />
+    <meta property="og:title" content="Slowly | Health, at your pace" />
+    <meta
+      property="og:description"
+      content="A calmer daily health routine. Personal plans, familiar meals, and a little encouragement from the people you love."
+    />
+    <meta
+      property="og:image"
+      content="https://slowly.health/assets/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Slowly. Healthy days, at your pace. A preview of the Today screen."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/SpaceGrotesk-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Manrope-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <noscript
+      ><style>
+        .tour-tabs {
+          display: none;
+        }
+        .tour-panel[hidden] {
+          display: grid !important;
+        }
+        .tour-panel + .tour-panel {
+          border-top: 1px solid var(--line);
+        }
+      </style></noscript
+    >
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly, home"
+        ><img src="assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-period">.</span></span
+        ></a
+      >
+      <nav aria-label="Primary navigation">
+        <a href="#tour">The app</a>
+        <a href="#engine">How it works</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch color theme"
+          hidden
+        >
+          Light mode</button
+        ><a class="button button-small" href="#waitlist"
+          >Join the beta <span aria-hidden="true">↗</span></a
+        >
       </div>
+    </header>
 
-      <h1 class="hero__line">
-        <span class="hero__don">Don&rsquo;t&nbsp;quit.</span>
-        <span class="hero__shrink">Just&nbsp;shrink&nbsp;it</span>
-      </h1>
-
-      <p class="hero__sub">
-        Slowly is a wellness app built around one idea&thinsp;: <em>keeping</em>
-        is better than optimising. Workouts and meals that adapt to your worst
-        days, so you never have to quit. No streaks. No scores. No red days.
-      </p>
-
-      <div class="hero__cta">
-        <a href="#waitlist" class="btn btn--primary">Join the beta</a>
-        <a href="#engine" class="btn btn--ghost">See how it bends</a>
-      </div>
-
-      <p class="hero__foot">
-        <span class="dot" aria-hidden="true"></span>
-        Beta is free. Premium arrives only when there&rsquo;s something
-        genuinely worth paying for.
-      </p>
-    </section>
-
-    <hr class="rule rule--first" />
-
-    <!-- ───────────────────────────────────────── PROBLEM ─────────────────────── -->
-    <section id="problem" class="prose section">
-      <p class="eyebrow"><span class="marg-num">§ 02</span> &nbsp; The pain we sell against</p>
-
-      <p class="prose__lede">
-        <span class="dropcap">I</span> missed three days of my plan, I feel
-        guilty, and I want to delete the app.
-      </p>
-
-      <p>
-        You&rsquo;ve downloaded a fitness app three times. Maybe more.
-        MyFitnessPal. Cult. HealthifyMe. Apple Fitness. Each one assumed you
-        had forty-five minutes and infinite willpower. Each one painted the
-        screen red the week life got in the way. Each one is now sitting in
-        a folder on the second page of your home screen, quietly judging.
-      </p>
-
-      <p>
-        The category for <em>&ldquo;I quit fitness apps three times and need
-        somewhere kind to land&rdquo;</em> doesn&rsquo;t exist. <em>Fitness</em>
-        is the search term you actually type. Slowly is built inside that
-        search box and rejects almost every assumption that comes with it.
-      </p>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ───────────────────────────────────────── REFRAME ─────────────────────── -->
-    <section id="reframe" class="reframe section">
-      <p class="eyebrow"><span class="marg-num">§ 03</span> &nbsp; The reframe</p>
-
-      <div class="reframe__grid">
-        <div class="reframe__stat">
-          <span class="reframe__num"><span class="num">3</span> <span class="reframe__unit">hours</span></span>
-          <span class="reframe__eq" aria-hidden="true">=</span>
-          <span class="reframe__pct"><span class="num">1.8%</span></span>
-          <span class="reframe__caption">of your week</span>
-        </div>
-
-        <p class="reframe__body">
-          That&rsquo;s <span class="num">156</span> hours a year. Even two hours
-          a week is <span class="num">104</span> hours a year.
-          <em>You are not behind.</em>
-        </p>
-      </div>
-
-      <p class="reframe__signoff">
-        We&rsquo;re not asking you to change any of this. We&rsquo;re asking
-        what&rsquo;s actually true.
-      </p>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ──────────────────────────────────── THREE VERSIONS ───────────────────── -->
-    <section id="three-versions" class="section section--exhibit">
-      <p class="eyebrow"><span class="marg-num">§ 04</span> &nbsp; Three versions, always</p>
-
-      <div class="exhibit-row">
-        <div class="prose prose--narrow">
-          <h2 class="h2">
-            Every plan element exists in <em>three sizes</em>. All three count.
-          </h2>
-          <p>
-            <strong>Full</strong> is the day you imagined for yourself.
-            <strong>Small</strong> is the day you actually have.
-            <strong>Rescue</strong> is the day life decided for you. The Rescue
-            attaches to a moment you already have: while the kettle boils,
-            after brushing teeth, in the parking lot before getting out of
-            the car.
+    <main id="content">
+      <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Your everyday health companion</p>
+          <h1 id="hero-title">Healthy days.<br /><span>At your pace.</span></h1>
+          <p class="hero-description">
+            Movement, meals, water, and rest. A personal plan for real life,
+            with room for the people you share it with.
           </p>
-          <p class="prose__quiet">
-            On a busy or low-energy tap, the day&rsquo;s three cards collapse
-            to Rescue only. The decisions get smaller on the days that need
-            them to be smaller.
-          </p>
-        </div>
-
-        <!-- EXHIBIT: Three Versions card -->
-        <figure class="exhibit exhibit--tv" aria-label="Today screen — Three Versions card">
-          <figcaption class="exhibit__cap">
-            <span class="marg">Exhibit&nbsp;A</span>
-            Today &mdash; Movement card
-          </figcaption>
-
-          <div class="card-frame" aria-hidden="true">
-            <div class="card-frame__header">
-              <span class="card-frame__title">Movement</span>
-              <span class="card-frame__meta num">2h 15m left this week</span>
-            </div>
-
-            <div class="versions">
-              <div class="version">
-                <span class="version__name">Full</span>
-                <span class="version__time num">45<span class="version__unit">min</span></span>
-                <span class="version__desc">Strength &middot; lower body</span>
-              </div>
-              <div class="version version--rec" aria-current="true">
-                <span class="version__name">Small <span class="version__badge">suggested</span></span>
-                <span class="version__time num">18<span class="version__unit">min</span></span>
-                <span class="version__desc">Same flow, shorter holds</span>
-              </div>
-              <div class="version">
-                <span class="version__name">Rescue</span>
-                <span class="version__time num">5<span class="version__unit">min</span></span>
-                <span class="version__desc">Spine awakening &middot; <em>while the kettle boils</em></span>
-              </div>
-            </div>
+          <div class="hero-actions">
+            <a class="button" href="#waitlist"
+              >Join the beta <span aria-hidden="true">↗</span></a
+            ><a class="text-link" href="#tour"
+              >Take a look inside <span aria-hidden="true">↓</span></a
+            >
           </div>
-        </figure>
-      </div>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ──────────────────────────────────── CAPACITY ENGINE ──────────────────── -->
-    <section id="engine" class="section section--engine">
-      <p class="eyebrow"><span class="marg-num">§ 05</span> &nbsp; The Capacity Engine</p>
-
-      <div class="engine-row">
-        <div class="prose prose--narrow">
-          <h2 class="h2">
-            A quiet system that learns how much your life can hold &mdash;
-            and shrinks the plan when it can&rsquo;t.
-          </h2>
-          <p>
-            Most apps progress the plan because last week was completed.
-            Slowly progresses the plan because <em>your life</em> can hold it.
-            Bad sleep week ? next week stays where it is, or shrinks. Three
-            days off ? the week is auto-recalibrated to half before you even
-            open the app.
-          </p>
-          <p class="prose__quiet">
-            The engine is deterministic. It never writes the plan with AI. It
-            never scores you. It never assigns you a percentage. What you see
-            instead is a single line of trace, once, in onboarding.
-          </p>
         </div>
-
-        <!-- EXHIBIT: Engine trace -->
-        <figure class="exhibit exhibit--trace" aria-label="Engine trace from onboarding">
-          <figcaption class="exhibit__cap">
-            <span class="marg">Exhibit&nbsp;B</span>
-            Onboarding &mdash; Step 5 trace
-          </figcaption>
-
-          <div class="trace" aria-hidden="true">
-            <div class="trace__prompt">capacity_engine&nbsp;&middot;&nbsp;new&nbsp;plan</div>
-            <div class="trace__lines" id="trace-lines">
-              <span class="trace__line" data-line="Knee flag noted.">Knee flag noted.</span>
-              <span class="trace__line" data-line="Dinner at 9 pm respected.">Dinner at 9 pm respected.</span>
-              <span class="trace__line" data-line="Plan sized to 3 hours / week.">Plan sized to 3 hours / week.</span>
-              <span class="trace__line trace__line--ok" data-line="Ready.">Ready.</span>
-            </div>
-            <div class="trace__caret" aria-hidden="true">&#9608;</div>
+        <figure class="hero-visual">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="phone phone-secondary">
+            <picture
+              ><source
+                media="(prefers-color-scheme: light)"
+                srcset="
+                  assets/screens/fuel-light-520.webp 520w,
+                  assets/screens/fuel-light.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px" />
+              <img
+                class="app-screen"
+                src="assets/screens/fuel-dark.webp"
+                srcset="
+                  assets/screens/fuel-dark-520.webp 520w,
+                  assets/screens/fuel-dark.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px"
+                data-screen="fuel"
+                alt="Slowly Fuel screen with a daily meal plan and nutrition targets"
+                width="780"
+                height="1688"
+                fetchpriority="high"
+            /></picture>
           </div>
-        </figure>
-      </div>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ───────────────────────────── HABIT-STACKING + CARE CALENDAR ─────────── -->
-    <section id="anchor" class="section">
-      <p class="eyebrow"><span class="marg-num">§ 06</span> &nbsp; The habit, anchored</p>
-
-      <div class="anchor-row">
-        <div class="prose prose--narrow">
-          <h2 class="h2">
-            Pick the moment. We&rsquo;ll bring the practice.
-          </h2>
-          <p>
-            On Day&nbsp;1 you pick a small daily moment that already happens:
-            <em>while the kettle boils, after brushing your teeth, in the
-            parking lot before getting out of the car.</em> For fourteen days,
-            one gentle push lands at that moment. Then it phases out. The
-            kettle starts to do the work.
-          </p>
-
-          <ul class="anchor-list">
-            <li><span class="dot dot--sage"></span> while the kettle boils &mdash; <em>3-min spine awakening</em></li>
-            <li><span class="dot dot--honey"></span> after brushing teeth &mdash; <em>5-min wind-down</em></li>
-            <li><span class="dot dot--sky"></span> before opening Instagram &mdash; <em>7-min floor mobility</em></li>
-            <li><span class="dot dot--clay"></span> parking lot, before getting out &mdash; <em>3-min box breath</em></li>
-          </ul>
-        </div>
-
-        <!-- EXHIBIT: Care Calendar -->
-        <figure class="exhibit exhibit--cal" aria-label="Care Calendar — a soft icon-per-day grid where blank days are neutral grey, never red.">
-          <figcaption class="exhibit__cap">
-            <span class="marg">Exhibit&nbsp;C</span>
-            Rhythm &mdash; Care Calendar
-          </figcaption>
-
-          <div class="cal" aria-hidden="true">
-            <div class="cal__head">
-              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-            </div>
-            <div class="cal__grid">
-              <!-- 28 cells, 4 weeks. Mark types: kept (sage), small (honey), rescue (sky), blank, festival -->
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--small" title="Small"></span>
-              <span class="cal__cell cal__cell--blank" title="Blank"></span>
-              <span class="cal__cell cal__cell--rescue" title="Rescue"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--blank" title="Blank"></span>
-
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--rescue" title="Rescue"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--small" title="Small"></span>
-              <span class="cal__cell cal__cell--blank" title="Blank"></span>
-              <span class="cal__cell cal__cell--blank" title="Blank"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-
-              <span class="cal__cell cal__cell--festival" title="Festival">★</span>
-              <span class="cal__cell cal__cell--festival" title="Festival">★</span>
-              <span class="cal__cell cal__cell--rescue" title="Rescue"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--small" title="Small"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-
-              <span class="cal__cell cal__cell--blank" title="Blank"></span>
-              <span class="cal__cell cal__cell--small" title="Small"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept"></span>
-              <span class="cal__cell cal__cell--rescue" title="Rescue"></span>
-              <span class="cal__cell cal__cell--kept" title="Kept" style="--pulse: 1"></span>
-              <span class="cal__cell cal__cell--today" title="Today"></span>
-            </div>
-
-            <div class="cal__legend">
-              <span><span class="dot dot--sage"></span> Kept</span>
-              <span><span class="dot dot--honey"></span> Small</span>
-              <span><span class="dot dot--sky"></span> Rescue</span>
-              <span><span class="dot dot--blank"></span> Blank</span>
-              <span><span class="dot dot--festival">★</span> Festival</span>
-            </div>
-
-            <p class="cal__note">The kettle is starting to do the work.</p>
+          <div class="phone phone-primary">
+            <picture
+              ><source
+                media="(prefers-color-scheme: light)"
+                srcset="
+                  assets/screens/today-light-520.webp 520w,
+                  assets/screens/today-light.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px" />
+              <img
+                class="app-screen"
+                src="assets/screens/today-dark.webp"
+                srcset="
+                  assets/screens/today-dark-520.webp 520w,
+                  assets/screens/today-dark.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px"
+                data-screen="today"
+                alt="Slowly Today screen bringing movement, meals, water, and rest together"
+                width="780"
+                height="1688"
+                fetchpriority="high"
+            /></picture>
           </div>
+          <figcaption>Inside Slowly, with example data.</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <hr class="rule" />
+      <section class="pillars wrap" aria-label="Your four daily pillars">
+        <a class="pillar pillar-move" href="#tour" data-select-tab="move"
+          ><span class="pillar-symbol" aria-hidden="true">↗</span
+          ><span
+            ><strong>Move your way</strong
+            ><small>A workout that fits</small></span
+          ></a
+        >
+        <a class="pillar pillar-fuel" href="#tour" data-select-tab="fuel"
+          ><span class="pillar-symbol" aria-hidden="true">◒</span
+          ><span
+            ><strong>Eat familiar food</strong
+            ><small>Your meals, your kitchen</small></span
+          ></a
+        >
+        <a class="pillar pillar-water" href="#tour" data-select-tab="progress"
+          ><span class="pillar-symbol" aria-hidden="true">≈</span
+          ><span
+            ><strong>Make room for water</strong
+            ><small>One glass at a time</small></span
+          ></a
+        >
+        <a class="pillar pillar-rest" href="#three-versions"
+          ><span class="pillar-symbol" aria-hidden="true">☾</span
+          ><span
+            ><strong>Listen to your body</strong
+            ><small>Rest belongs in the plan</small></span
+          ></a
+        >
+      </section>
 
-    <!-- ───────────────────────────────────── COMEBACK ────────────────────────── -->
-    <section id="comeback" class="section section--comeback">
-      <p class="eyebrow"><span class="marg-num">§ 07</span> &nbsp; The Comeback Page</p>
-
-      <div class="comeback-row">
-        <figure class="exhibit exhibit--comeback" aria-label="Comeback push notification">
-          <figcaption class="exhibit__cap">
-            <span class="marg">Exhibit&nbsp;D</span>
-            Push &mdash; sent on Day&nbsp;6
-          </figcaption>
-
-          <div class="notif" aria-hidden="true">
-            <div class="notif__bar">
-              <span class="notif__app">
-                <span class="notif__icon"></span>
-                Slowly &middot; <span class="notif__time">now</span>
-              </span>
-            </div>
-            <p class="notif__body">
-              <em>Whenever you&rsquo;re ready &mdash; we picked up where you left off.</em>
-            </p>
-          </div>
-        </figure>
-
-        <div class="prose prose--narrow">
-          <h2 class="h2">
-            Day fifteen, after a bad week.
-          </h2>
-          <p>
-            When you come back after three days away, nothing is red. Nothing
-            is lost. The week is auto-shrunk to fit what you can hold. One
-            soft question waits if you want it. Otherwise: a single button
-            into today.
-          </p>
-          <p class="prose__quiet">
-            We measure <em>returning</em>, not consistency. The metric on the
-            Rhythm tab reads: <span class="num">&ldquo;You returned 4 times this
-            month.&rdquo;</span> No moral weight. No grade. Just a count of
-            the times you chose to come back.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="rule rule--bold" />
-
-    <!-- ────────────────────────────────── THREE MONTHS IN LETTER ─────────────── -->
-    <section id="three-months" class="section letter">
-      <p class="eyebrow"><span class="marg-num">§ 08</span> &nbsp; Day 90 &mdash; an in-app letter</p>
-
-      <p class="letter__intro">
-        Most apps would never name this. Slowly names it deliberately, so
-        you can recalibrate without churning. At Day 90 of your first season,
-        a hand-written card surfaces at the top of Rhythm:
-      </p>
-
-      <blockquote class="letter__body">
-        <p>Three months in.</p>
-        <p>
-          Here&rsquo;s what we hope you&rsquo;ve noticed&thinsp;: a little
-          more energy. Less of that <em>&ldquo;I should be exercising&rdquo;</em>
-          guilt humming in the background. Maybe a workout that didn&rsquo;t
-          feel like work. Maybe a week you weathered without deleting the app.
+      <section class="intro wrap section" id="problem">
+        <span class="legacy-anchor" id="reframe"></span
+        ><span class="legacy-anchor" id="removed"></span
+        ><span class="legacy-anchor" id="principles"></span>
+        <p class="intro-lead">
+          You have a life to live.<br /><span
+            >Your health routine should fit into it.</span
+          >
         </p>
         <p>
-          Here&rsquo;s what we want to be honest about&thinsp;: bodies change
-          slowly. Most of the visible stuff &mdash; composition, weight, the
-          way clothes fit &mdash; usually shows up closer to month nine or
-          twelve, if it shows up at all. You&rsquo;ve been showing up at human
-          speed. That&rsquo;s the speed bodies actually respond to.
+          A late dinner. A short night. A week that gets away from you. Slowly
+          brings the next small step into focus, so looking after yourself feels
+          a little more doable.
         </p>
-        <p>
-          What you&rsquo;ve built in three months is the part that matters.
-          Returning, without shame. A practice that fits your life. The thing
-          nobody else&rsquo;s app could give you, because they were all trying
-          to change you faster than you could afford.
+      </section>
+
+      <section class="tour section wrap" id="tour" aria-labelledby="tour-title">
+        <span class="legacy-anchor" id="three-months"></span>
+        <div class="section-heading">
+          <p class="eyebrow">A little less to figure out</p>
+          <h2 id="tour-title">Your day, brought together.</h2>
+          <p>A plan to come back to. Small things to build on.</p>
+        </div>
+        <div class="tour-tabs" role="tablist" aria-label="Explore Slowly">
+          <button
+            type="button"
+            role="tab"
+            id="tab-move"
+            aria-controls="panel-move"
+            aria-selected="true"
+            data-tab="move"
+          >
+            Movement
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-fuel"
+            aria-controls="panel-fuel"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="fuel"
+          >
+            Food &amp; home
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-family"
+            aria-controls="panel-family"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="family"
+          >
+            Family
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-progress"
+            aria-controls="panel-progress"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="progress"
+          >
+            Your progress
+          </button>
+        </div>
+        <div class="tour-stage">
+          <div
+            class="tour-panel"
+            role="tabpanel"
+            id="panel-move"
+            aria-labelledby="tab-move"
+            tabindex="0"
+          >
+            <div class="tour-art art-move">
+              <div class="phone tour-phone">
+                <picture
+                  ><source
+                    media="(prefers-color-scheme: light)"
+                    srcset="
+                      assets/screens/no-equipment-light-520.webp 520w,
+                      assets/screens/no-equipment-light.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px" />
+                  <img
+                    class="app-screen"
+                    data-screen="no-equipment"
+                    src="assets/screens/no-equipment-dark.webp"
+                    srcset="
+                      assets/screens/no-equipment-dark-520.webp 520w,
+                      assets/screens/no-equipment-dark.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px"
+                    alt="Slowly's no-equipment workout with exercise details"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                /></picture>
+              </div>
+            </div>
+            <div class="tour-copy">
+              <span class="feature-tag move-ink">Move</span>
+              <h3>A plan for the body<br />and day you have.</h3>
+              <p>
+                Build strength, find your rhythm, or simply get moving. Your
+                plan starts with your goals, experience, and the equipment you
+                have.
+              </p>
+              <ul class="benefit-list">
+                <li>Guided workouts with warm-ups and set logging</li>
+                <li>A no-equipment option for wherever you are</li>
+                <li>A smaller step when energy is low</li>
+              </ul>
+              <p class="feature-note">A little movement still counts.</p>
+            </div>
+          </div>
+          <div
+            class="tour-panel"
+            role="tabpanel"
+            id="panel-fuel"
+            aria-labelledby="tab-fuel"
+            tabindex="0"
+            hidden
+          >
+            <div class="tour-art art-fuel">
+              <div class="phone tour-phone">
+                <picture
+                  ><source
+                    media="(prefers-color-scheme: light)"
+                    srcset="
+                      assets/screens/fuel-light-520.webp 520w,
+                      assets/screens/fuel-light.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px" />
+                  <img
+                    class="app-screen"
+                    data-screen="fuel"
+                    src="assets/screens/fuel-dark.webp"
+                    srcset="
+                      assets/screens/fuel-dark-520.webp 520w,
+                      assets/screens/fuel-dark.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px"
+                    alt="Slowly meal plan with familiar dishes, meal logging, and personal nutrition targets"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                /></picture>
+              </div>
+            </div>
+            <div class="tour-copy">
+              <span class="feature-tag fuel-ink">Fuel</span>
+              <h3>Good food.<br />Your kind of food.</h3>
+              <p>
+                Keep the meals you know. Build a plan around your food
+                preferences, with a shared home kitchen and nutrition targets
+                that stay personal.
+              </p>
+              <ul class="benefit-list">
+                <li>Plan together around who cooks and who’s home</li>
+                <li>Photograph a meal, then review and adjust the estimate</li>
+                <li>Keep one shared weekly grocery list</li>
+              </ul>
+              <p class="feature-note">
+                Less separate cooking. More eating together.
+              </p>
+            </div>
+          </div>
+          <div
+            class="tour-panel"
+            role="tabpanel"
+            id="panel-family"
+            aria-labelledby="tab-family"
+            tabindex="0"
+            hidden
+          >
+            <div class="tour-art art-family">
+              <div class="phone tour-phone">
+                <picture
+                  ><source
+                    media="(prefers-color-scheme: light)"
+                    srcset="
+                      assets/screens/family-light-520.webp 520w,
+                      assets/screens/family-light.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px" />
+                  <img
+                    class="app-screen"
+                    data-screen="family"
+                    src="assets/screens/family-dark.webp"
+                    srcset="
+                      assets/screens/family-dark-520.webp 520w,
+                      assets/screens/family-dark.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px"
+                    alt="Slowly family feed with shared wins and buttons to cheer each other on"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                /></picture>
+              </div>
+            </div>
+            <div class="tour-copy">
+              <span class="feature-tag rest-ink">Family</span>
+              <h3>Your own journey.<br />A little company.</h3>
+              <p>
+                Invite your family, keep individual plans, and celebrate the
+                everyday things. A walk taken. A meal made. Someone showing up
+                for themselves.
+              </p>
+              <ul class="benefit-list">
+                <li>Personal plans for each household member</li>
+                <li>A feed of shared wins and small cheers</li>
+                <li>Control over what you share with family</li>
+              </ul>
+              <p class="feature-note">Encouragement, without comparison.</p>
+            </div>
+          </div>
+          <div
+            class="tour-panel"
+            role="tabpanel"
+            id="panel-progress"
+            aria-labelledby="tab-progress"
+            tabindex="0"
+            hidden
+          >
+            <div class="tour-art art-progress">
+              <div class="phone tour-phone">
+                <picture
+                  ><source
+                    media="(prefers-color-scheme: light)"
+                    srcset="
+                      assets/screens/progress-light-520.webp 520w,
+                      assets/screens/progress-light.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px" />
+                  <img
+                    class="app-screen"
+                    data-screen="progress"
+                    src="assets/screens/progress-dark.webp"
+                    srcset="
+                      assets/screens/progress-dark-520.webp 520w,
+                      assets/screens/progress-dark.webp     780w
+                    "
+                    sizes="(max-width: 600px) 232px, 280px"
+                    alt="Slowly progress screen summarizing movement, meals, hydration, and rest"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                /></picture>
+              </div>
+            </div>
+            <div class="tour-copy">
+              <span class="feature-tag water-ink">Progress</span>
+              <h3>Small steps.<br />See them add up.</h3>
+              <p>
+                Look back across movement, meals, water, and sleep. Notice the
+                rhythm you’re building, without a streak to protect.
+              </p>
+              <ul class="benefit-list">
+                <li>Simple water and sleep logging from Today</li>
+                <li>Weekly and plan-block summaries</li>
+                <li>A place to return after time away</li>
+              </ul>
+              <p class="feature-note">You don’t have to start over.</p>
+            </div>
+          </div>
+        </div>
+        <p class="screen-caption">
+          Actual app screens shown with example data.
         </p>
-        <p class="letter__sign"><em>Keep going. Your history is here.</em></p>
-      </blockquote>
-    </section>
+      </section>
 
-    <hr class="rule rule--bold" />
+      <section
+        class="gentle-section section wrap"
+        id="three-versions"
+        aria-labelledby="gentle-title"
+      >
+        <span class="legacy-anchor" id="anchor"></span
+        ><span class="legacy-anchor" id="comeback"></span>
+        <div class="gentle-copy">
+          <p class="eyebrow">Built for being human</p>
+          <h2 id="gentle-title">
+            Some days,<br /><span>smaller is better.</span>
+          </h2>
+          <p>
+            Your morning check-in makes room for how you actually feel. After a
+            short night, Slowly can ease your workout.
+          </p>
+          <p>
+            And when a full session is too much, a small walk still belongs in
+            your day.
+          </p>
+          <a class="text-link" href="#engine"
+            >Start with what works for you <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="gentle-art">
+          <span class="care-ring" aria-hidden="true"></span>
+          <div class="phone checkin-phone">
+            <picture
+              ><source
+                media="(prefers-color-scheme: light)"
+                srcset="
+                  assets/screens/checkin-light-520.webp 520w,
+                  assets/screens/checkin-light.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px" />
+              <img
+                class="app-screen"
+                data-screen="checkin"
+                src="assets/screens/checkin-dark.webp"
+                srcset="
+                  assets/screens/checkin-dark-520.webp 520w,
+                  assets/screens/checkin-dark.webp     780w
+                "
+                sizes="(max-width: 600px) 232px, 280px"
+                alt="Slowly morning check-in asking how you slept and how you feel"
+                width="780"
+                height="1688"
+                loading="lazy"
+            /></picture>
+          </div>
+        </div>
+      </section>
 
-    <!-- ───────────────────────────────────── REMOVED ─────────────────────────── -->
-    <section id="removed" class="section removed">
-      <p class="eyebrow"><span class="marg-num">§ 09</span> &nbsp; What&rsquo;s missing from this app, on purpose</p>
-
-      <h2 class="h2 removed__head">
-        Half the work was deciding what <em>not</em> to ship.
-      </h2>
-
-      <ul class="strikelist" role="list">
-        <li><s>Streaks</s></li>
-        <li><s>Streak freezes</s></li>
-        <li><s>XP</s></li>
-        <li><s>Discipline score</s></li>
-        <li><s>Leaderboards</s></li>
-        <li><s>Daily rings</s></li>
-        <li><s>Red days on the calendar</s></li>
-        <li><s>Before-and-after photos</s></li>
-        <li><s>&ldquo;Six weeks to your best self&rdquo;</s></li>
-        <li><s>An AI coach on your lock screen</s></li>
-        <li><s>A morning weighted check-in</s></li>
-        <li><s>An evening reflection</s></li>
-      </ul>
-
-      <p class="removed__signoff">
-        If the user repeatedly fails the plan, the plan failed to understand
-        the user&rsquo;s life. That single belief resolves every product
-        argument we&rsquo;ve ever had.
-      </p>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ───────────────────────────────────── PRINCIPLES ──────────────────────── -->
-    <section id="principles" class="section principles">
-      <p class="eyebrow"><span class="marg-num">§ 10</span> &nbsp; What we believe, ten lines</p>
-
-      <ol class="principles__list">
-        <li><span class="principles__n num">01</span> Capacity before intensity.</li>
-        <li><span class="principles__n num">02</span> The budget is sacred.</li>
-        <li><span class="principles__n num">03</span> Three versions, always.</li>
-        <li><span class="principles__n num">04</span> Return is the habit.</li>
-        <li><span class="principles__n num">05</span> No moral scoring.</li>
-        <li><span class="principles__n num">06</span> Subtract first.</li>
-        <li><span class="principles__n num">07</span> Life context wins.</li>
-        <li><span class="principles__n num">08</span> Witness, don&rsquo;t compare.</li>
-        <li><span class="principles__n num">09</span> The coach has a constraint.</li>
-        <li><span class="principles__n num">10</span> Slow is the point.</li>
-      </ol>
-    </section>
-
-    <hr class="rule" />
-
-    <!-- ───────────────────────────────────── FOUNDER ─────────────────────────── -->
-    <section id="founder" class="section founder">
-      <p class="eyebrow"><span class="marg-num">§ 11</span> &nbsp; From the founder</p>
-
-      <div class="founder-row">
-        <figure class="founder__portrait">
+      <section
+        class="how-section section wrap"
+        id="engine"
+        aria-labelledby="how-title"
+      >
+        <div class="how-heading">
+          <h2 id="how-title">Begin where<br />you are.</h2>
+          <p>No perfect routine required.</p>
           <img
-            src="assets/founder-yash.jpg"
-            alt="Yash Bhardwaj, founder of Slowly, photographed in Bangalore."
-            width="360"
-            height="360"
+            src="assets/slowly-mark.svg"
+            alt=""
+            width="88"
+            height="88"
             loading="lazy"
           />
-          <figcaption class="founder__cap">
-            <span class="marg">Photographed in Bangalore, 2026</span>
-          </figcaption>
-        </figure>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Tell Slowly about you</h3>
+              <p>
+                Your goals, your food, your starting point. A few questions help
+                shape a plan around your life.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Find your next small step</h3>
+              <p>
+                Your 90-day plan unfolds in 15-day blocks. Open Today to see
+                your movement, meals, water, and rest.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Make it part of your day</h3>
+              <p>
+                Log what you do, adjust when life changes, and bring your family
+                along if you’d like.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-        <div class="founder__note">
-          <p class="founder__opener">
-            I built Slowly because I&rsquo;d quit five fitness apps.
-          </p>
-
+      <section class="faq section wrap" id="faq" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">A few things<br />you might wonder.</h2>
           <p>
-            Every one of them assumed I had forty-five minutes and a clean
-            kitchen. I had neither. I had a job, dinner at nine, a knee that
-            disagrees with me on Tuesdays, and a quiet promise to myself that
-            I&rsquo;d keep trying. The apps I&rsquo;d downloaded weren&rsquo;t
-            built for that life. They were built for someone who didn&rsquo;t
-            need them.
-          </p>
-
-          <p>
-            Slowly is the app I wished existed the day I gave up on the last
-            one. It assumes you&rsquo;ll miss days. It assumes your week is
-            heavier than you&rsquo;d like. It assumes you eat what your family
-            cooks. It <em>shrinks instead of shaming</em>, and it welcomes
-            you back when life interrupts. That&rsquo;s the whole product.
-          </p>
-
-          <p>
-            If any of this feels like relief &mdash; you&rsquo;re who I built
-            it for.
-          </p>
-
-          <p class="founder__sign">
-            <span class="founder__hand">Yash.</span>
-            <span class="founder__where">Bangalore.</span>
+            Something else on your mind?<br /><a href="mailto:hi@slowly.app"
+              >Say hello.</a
+            >
           </p>
         </div>
-      </div>
-    </section>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Who is Slowly for?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              People who want movement, meals, hydration, and rest to fit into
+              everyday life. You can start on your own or invite family members,
+              each with their own plan and preferences.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Do I need a gym or a strict diet?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No. Your plan takes your available equipment and food preferences
+              into account. There’s a no-equipment workout option, and the home
+              kitchen lets you plan around familiar shared meals.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What happens if I miss a day?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Come back to Today and pick up from where you are. There’s no
+              streak to lose. On a low-energy day, a smaller action can be
+              enough.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What can my family see?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              You choose what to share. The family feed is for shared
+              completions and encouragement. Check-in answers are private by
+              default, and sharing permissions can be changed.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Which languages are supported?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Slowly’s app interface supports English and Hindi. You can switch
+              languages in Settings.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How can I try the app?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Slowly is in private beta. Email
+              <a href="mailto:hi@slowly.app?subject=Slowly%20beta%20request"
+                >hi@slowly.app</a
+              >
+              to ask about access and available builds. Public store
+              availability and pricing haven’t been announced here yet.
+            </p>
+          </details>
+        </div>
+      </section>
 
-    <hr class="rule" />
-
-    <!-- ───────────────────────────────────── WAITLIST CTA ────────────────────── -->
-    <section id="waitlist" class="section waitlist">
-      <p class="eyebrow"><span class="marg-num">§ 12</span> &nbsp; Join the beta</p>
-
-      <h2 class="waitlist__head">
-        <em>Health, at human speed.</em>
-      </h2>
-
-      <p class="waitlist__body">
-        Slowly is in private beta. The MVP &mdash; <strong>Today</strong> and
-        <strong>Rhythm</strong> &mdash; ships free during beta. Founding members
-        get <span class="num">&#8377;999/year</span> locked for life when
-        Premium opens. We&rsquo;re building for the first one thousand people
-        who want a practice they can keep.
-      </p>
-
-      <form class="waitlist__form" action="https://formspree.io/f/your-id-here" method="post" novalidate>
-        <label class="sr-only" for="email">Email address</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder="you@somewhere.com"
-          class="waitlist__input"
-        />
-        <button type="submit" class="btn btn--primary waitlist__submit">
-          Send me an invite
-        </button>
-      </form>
-
-      <p class="waitlist__fine">
-        We&rsquo;ll write to you once, when there&rsquo;s a build to install.
-        No newsletter. No drip.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- ───────────────────────────────────── COLOPHON / FOOTER ─────────────────── -->
-  <footer class="colophon" role="contentinfo">
-    <hr class="rule rule--colo" />
-
-    <div class="colophon__grid">
-      <div class="colophon__brand">
-        <img src="assets/aperture-mark.svg" alt="" width="56" height="56" class="colophon__mark" />
-        <p class="colophon__name">
-          <span class="brand__wordmark brand__wordmark--sm">slowly<span class="brand__period">.</span></span>
+      <section
+        class="beta-section section wrap"
+        id="waitlist"
+        aria-labelledby="beta-title"
+      >
+        <div class="beta-brand" aria-hidden="true">
+          <img src="assets/slowly-mark.svg" width="64" height="64" alt="" />
+        </div>
+        <p class="eyebrow">A calmer routine starts here</p>
+        <h2 id="beta-title">
+          A little care.<br /><span>Every day. Slowly.</span>
+        </h2>
+        <p>
+          We’re building Slowly with a small group of early users.<br />Come
+          help shape what comes next.
         </p>
-        <p class="colophon__line">Made slowly, in Bangalore.</p>
+        <a
+          class="button"
+          href="mailto:hi@slowly.app?subject=Slowly%20beta%20request&amp;body=Hi%20Slowly%2C%0A%0AI%E2%80%99d%20love%20to%20try%20the%20beta.%0A%0AMy%20phone%20is%3A%20%0A"
+          >Request beta access <span aria-hidden="true">↗</span></a
+        >
+        <p class="beta-contact">
+          Opens your email app. Or write to
+          <a href="mailto:hi@slowly.app">hi@slowly.app</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap" id="founder">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly, home"
+          ><img
+            src="assets/slowly-mark.svg"
+            alt=""
+            width="34"
+            height="34"
+          /><span>slowly<span class="brand-period">.</span></span></a
+        >
+        <p>Made with care by Yash, in Bangalore.</p>
+        <a href="mailto:hi@slowly.app"
+          >Say hello <span aria-hidden="true">↗</span></a
+        >
       </div>
-
-      <dl class="colophon__set">
-        <dt>Read</dt>
-        <dd><a href="#problem">The pain</a></dd>
-        <dd><a href="#three-versions">Three versions</a></dd>
-        <dd><a href="#engine">The engine</a></dd>
-        <dd><a href="#anchor">The anchor</a></dd>
-        <dd><a href="#three-months">The letter</a></dd>
-        <dd><a href="#founder">From the founder</a></dd>
-      </dl>
-
-      <dl class="colophon__set">
-        <dt>Beta</dt>
-        <dd><a href="#waitlist">Join the waitlist</a></dd>
-        <dd><a href="mailto:hi@slowly.app">hi@slowly.app</a></dd>
-      </dl>
-
-      <dl class="colophon__set">
-        <dt>Set in</dt>
-        <dd>Instrument Serif</dd>
-        <dd>Source Serif 4</dd>
-        <dd>Plus Jakarta Sans</dd>
-        <dd>JetBrains Mono</dd>
-      </dl>
-    </div>
-
-    <p class="colophon__fine">
-      <span class="colophon__copy">&copy; <span class="num">2026</span>&nbsp;&nbsp;SlowlyLabs</span>
-      <span class="colophon__motto"><em>Slow is the point.</em></span>
-    </p>
-  </footer>
-
-  <script src="script.js" defer></script>
-</body>
+      <div class="footer-bottom">
+        <span>© 2026 SlowlyLabs</span><span>Health, at human speed.</span
+        ><a href="#hero">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
 </html>

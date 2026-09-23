@@ -1,57 +1,108 @@
-/* Slowly landing — tiny vanilla helpers.
-   Two behaviours: (1) staggered reveal of engine-trace lines on scroll,
-   (2) intersection-observer fade-up for sections marked .reveal and the
-   strike-through list. Honours prefers-reduced-motion. */
-
-(function () {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // 1. Mark sections + strike items as reveal candidates.
-  document.querySelectorAll('main > section, .strikelist li').forEach(el => {
-    if (!el.id || el.id !== 'hero') el.classList.add('reveal');
+/* Progressive enhancement: local theme, keyboard-accessible product tour,
+   and one-time section reveals. No signup data or analytics are collected. */
+(() => {
+  const root = document.documentElement;
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const themeButton = document.querySelector(".theme-toggle");
+  let savedTheme;
+  try {
+    savedTheme = localStorage.getItem("slowly-landing.theme");
+  } catch (_) {}
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    document.querySelectorAll("[data-screen]").forEach((img) => {
+      const base = `assets/screens/${img.dataset.screen}-${theme}`;
+      img.src = `${base}.webp`;
+      img.srcset = `${base}-520.webp 520w, ${base}.webp 780w`;
+      const source = img.parentElement.querySelector("source");
+      source.media = "all";
+      source.srcset = img.srcset;
+    });
+    themeButton.textContent = theme === "dark" ? "Light" : "Dark";
+    themeButton.setAttribute(
+      "aria-label",
+      `Switch to ${theme === "dark" ? "light" : "dark"} theme`
+    );
+    document.querySelector('meta[name="theme-color"]').content =
+      theme === "dark" ? "#0a0b0d" : "#f6f5f2";
+  }
+  applyTheme(
+    savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : systemTheme.matches
+      ? "dark"
+      : "light"
+  );
+  themeButton.hidden = false;
+  themeButton.addEventListener("click", () => {
+    savedTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("slowly-landing.theme", savedTheme);
+    } catch (_) {}
+    applyTheme(savedTheme);
+  });
+  systemTheme.addEventListener("change", (event) => {
+    if (savedTheme !== "light" && savedTheme !== "dark")
+      applyTheme(event.matches ? "dark" : "light");
   });
 
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-on'));
-    document.querySelectorAll('.trace__line').forEach(el => el.classList.add('is-on'));
-    return;
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(key, focus = false) {
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.tab === key;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden =
+        !selected;
+      if (selected && focus) tab.focus();
+    });
   }
-
-  // 2. Generic reveal observer.
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Stagger strikelist items if this is the parent
-        if (entry.target.classList.contains('strikelist')) {
-          [...entry.target.children].forEach((li, i) => {
-            setTimeout(() => li.classList.add('is-on'), 120 + i * 70);
-          });
-        } else {
-          entry.target.classList.add('is-on');
-        }
-        obs.unobserve(entry.target);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab.dataset.tab));
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft")
+        next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next !== undefined) {
+        event.preventDefault();
+        selectTab(tabs[next].dataset.tab, true);
       }
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  const strikelist = document.querySelector('.strikelist');
-  if (strikelist) io.observe(strikelist);
-
-  // 3. Engine trace — line-by-line staggered reveal.
-  const traceWrap = document.getElementById('trace-lines');
-  if (traceWrap) {
-    const lines = [...traceWrap.querySelectorAll('.trace__line')];
-    const traceIo = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          lines.forEach((line, i) => {
-            setTimeout(() => line.classList.add('is-on'), 220 + i * 540);
-          });
-          obs.unobserve(entry.target);
-        }
+  });
+  document.querySelectorAll("[data-select-tab]").forEach((link) => {
+    link.addEventListener("click", () => selectTab(link.dataset.selectTab));
+  });
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06 }
+    );
+    document
+      .querySelectorAll(
+        ".intro, .section-heading, .gentle-copy, .how-heading, .steps, .beta-section"
+      )
+      .forEach((el) => {
+        el.classList.add("reveal-ready");
+        observer.observe(el);
       });
-    }, { threshold: 0.4 });
-    traceIo.observe(traceWrap);
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) {
+        observer.disconnect();
+        document
+          .querySelectorAll(".reveal-ready")
+          .forEach((el) => el.classList.add("is-visible"));
+      }
+    });
   }
 })();

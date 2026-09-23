@@ -1,113 +1,58 @@
-# slowly. · Landing Page
+# Slowly landing page
 
-> **Wellness that doesn't shout.** — The marketing landing page for [slowly.health](https://slowly.health), a calm wellness app built for India.
+A responsive, static product page for Slowly. Plain HTML, CSS, and vanilla JavaScript; no production dependencies or build step.
 
----
+## Preview
 
-## Overview
-
-This repo contains the static landing page for **Slowly** — a daily wellness app that gives users one action a day, no leaderboards, no streaks, no shouting. The page is built with plain HTML, CSS, and vanilla JavaScript. No build step required.
-
-**Live page:** India-first beta launching 2026 · Waitlist open
-
----
-
-## What's Inside
-
-| File | Purpose |
-|---|---|
-| `index.html` | Full landing page — hero, manifesto, how-it-works, app tour, FAQ, footer |
-| `landing.css` | All styles — theming, layout, phone mockups, responsive breakpoints |
-| `tweaks-panel.jsx` | In-browser edit mode panel (JSX source, used for headline/accent tweaks) |
-
----
-
-## Sections
-
-The page is structured as a single-scroll narrative:
-
-1. **Hero** — Headline, waitlist signup form, three phone mockups (Today / Recap / You tabs)
-2. **Manifesto (`#why`)** — "Every other app is shouting. We don't." — the philosophy
-3. **How it works (`#how`)** — Three steps: Write your sentence → Open once a day → Sunday recap
-4. **App Tour (`#tour`)** — Screen-by-screen walkthrough of the three core tabs
-5. **Sunday Moment** — Weekly coach letter explained with a live phone mockup
-6. **Founder Note** — From Yash Bhardwaj, Bengaluru — with a second waitlist CTA
-7. **FAQ (`#faq`)** — Six questions covering launch timeline, pricing, data privacy, and philosophy
-8. **Footer** — Links, legal, branding
-
----
-
-## Running Locally
-
-No build step. Just open `index.html` in a browser:
-
-```bash
-# Clone the repo
-git clone https://github.com/SlowlyLabs/slowly-landing.git
-cd slowly-landing
-
-# Open in browser (macOS)
-open index.html
-
-# Or serve with any static server
-npx serve .
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
----
+Open `http://localhost:4173`. Deploy the repository root with the existing GitHub Pages configuration.
 
-## Tweaks Panel
+## Files
 
-The page ships with a built-in **Tweaks Panel** for live A/B testing of headline copy and accent colours — activated via `postMessage` from a parent frame (e.g., a design/preview tool).
+- `index.html`: product narrative, four-panel app tour, morning check-in, onboarding explanation, FAQ, and beta contact.
+- `styles.css`: app-derived Nocturne colors, self-hosted Manrope and Space Grotesk, responsive layout, and reduced-motion styles.
+- `script.js`: persistent system-aware theme selection, keyboard-accessible tabs, and one-time section reveals.
+- `assets/screens/`: authentic current app renders with built-in demo data, in both themes and two resolutions.
+- `assets/slowly-mark.svg`: current app badge, copied from the mobile app favicon.
+- `assets/social-preview.png`: raster Open Graph card rendered from the website's visual language and an authentic app screen.
+- `docs/verification.md`: completed checks, scores, screenshots, and remaining deployment decisions.
 
-**Available headline variants:**
-- `lasts` → *Slow training, lasting results.*
-- `better` → *Get better slowly. For good.*
-- `rush` → *The body you want isn't built in a rush.*
-- `everyday` → *Eat well. Train well. Every day. For years.*
-- `shout` → *Wellness that doesn't shout.*
+## Beta requests and deployment
 
-**Available accent colours:** `lime`, `mint`, `amber`, `rose`
+The old form submitted to the placeholder `https://formspree.io/f/your-id-here`. There was no working signup backend or analytics integration in this checkout. The waitlist implementation is paused; its draft is preserved locally and is not deployed. The page explicitly opens an email request to the existing `hi@slowly.app` contact. It never pretends an address has been subscribed or an invite sent. To introduce a hosted waitlist, configure a real endpoint and its success/error behavior first.
 
-Trigger the panel by sending this message from a parent frame:
+GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
-```js
-iframe.contentWindow.postMessage({ type: '__activate_edit_mode' }, '*');
+Existing brand/founder source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
+
+## Optional verification tools
+
+These tools are for development only; serving the site does not need Node dependencies.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node --check script.js
+node scripts/verify.cjs
 ```
 
----
+The browser checks cover five widths, both themes, horizontal overflow, assets, anchors, keyboard tabs, FAQ controls, theme persistence, JavaScript errors, and a no-JavaScript fallback. Screenshots and results go to ignored `.qa/`. `PREVIEW_URL` and `QA_OUTPUT` override the defaults. `PLAYWRIGHT_MODULE` can point to an existing installed Playwright module instead of installing another copy.
 
-## Tech Stack
+Regenerate the social image while the static server is running:
 
-- **HTML5** — semantic, no frameworks
-- **CSS** — custom properties, CSS Grid, Flexbox, `backdrop-filter`
-- **Vanilla JS** — nav scroll behaviour, tweaks panel, form UX
-- **Fonts** — [Inter](https://fonts.google.com/specimen/Inter) + [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) via Google Fonts
-- **Icons** — [Ionicons 7](https://ionic.io/ionicons) via CDN
+```sh
+node scripts/generate-social-preview.cjs
+```
 
----
+## Refresh app screenshots
 
-## Brand
+The app checkout must have its existing development dependencies and Playwright browser installed:
 
-| Token | Value |
-|---|---|
-| Primary accent (lime) | `#C8FF3C` |
-| Secondary accent (mint) | `#9EFFC4` |
-| Background (ink) | `#0A0E0C` |
-| Serif font | Instrument Serif |
-| Sans font | Inter |
+```sh
+node scripts/capture-app-screens.mjs --source /path/to/Slowly/frontend
+```
 
----
-
-## Deployment
-
-The page is a single static file — deploy to any static host:
-
-- **Vercel** — `vercel deploy`
-- **Netlify** — drag & drop the folder
-- **GitHub Pages** — enable in repo Settings → Pages → branch `main`
-
----
-
-## License
-
-© 2026 Slowly Labs · Built quietly in Bengaluru.
+The script creates an isolated temporary preview, uses the app's real routes and built-in mock adapter, and writes full-size plus 520px WebP images. It does not edit app UI or styles. Screens are 390×844 CSS pixels at DPR 2. It records source commit, route, seed, fixed demo clock, and any scroll position in `docs/screenshot-provenance.json`. Use `--only progress` to refresh one route, or `--url` to reuse a running mock preview. Example data is labelled on the page; these are browser-rendered app screens, not real account data or native device evidence.
