@@ -26,7 +26,7 @@ The old form submitted to the placeholder `https://formspree.io/f/your-id-here`.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
-Existing brand/founder source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
+Existing brand source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
 
 ## Optional verification tools
 
