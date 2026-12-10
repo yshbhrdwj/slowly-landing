@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Join on Slowly</title><link rel="stylesheet" href="/style.css" /></head>
+<body>
+<h1>You've been invited to Slowly</h1>
+<p>Open Slowly and enter this code:</p>
+<p class="note" style="font-size:1.5rem;letter-spacing:.1em" id="code">See your invite message</p>
+<p>Don't have the app? <span class="todo">[APP STORE AND GOOGLE PLAY LINKS]</span></p>
+<!-- Hosted for /join/*. Shows the code from the path; no request leaves the page. -->
+<script>
+  var m = /^\/join\/([A-Za-z0-9]{6,16})\/?$/.exec(location.pathname)
+  if (m) document.getElementById('code').textContent = m[1].toUpperCase()
+</script>
+</body></html>

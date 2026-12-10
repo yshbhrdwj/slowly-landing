@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; --ink: #1c1917; --bg: #fff; --note: #f5f0e8; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f5f6f8; --bg: #0a0b0d; --note: #24211c; } }
+body { font-family: Georgia, "Times New Roman", serif; max-width: 40rem; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.55; color: var(--ink); background: var(--bg); }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid #8884; }
+.note { background: var(--note); padding: .9rem 1rem; border-radius: .5rem; margin: 1.25rem 0; }
+.todo { background: #ffe58a; color: #1c1917; padding: 0 .25rem; }

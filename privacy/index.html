@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Slowly privacy policy</title><link rel="stylesheet" href="/style.css" /></head>
+<body>
+<div class="note" id="draft-banner"><strong>Draft. Not legal advice and not ready to publish.</strong> A lawyer must review this page. Fill in or remove every highlighted item, then delete this box.</div>
+<h1>Slowly privacy policy</h1>
+<p>Effective: <span class="todo">[EFFECTIVE DATE]</span></p>
+<p>Slowly is run by <span class="todo">[YOUR LEGAL NAME]</span>, <span class="todo">[YOUR POSTAL ADDRESS]</span> ("we"). This policy says what the Slowly app and its servers collect, why, who receives it, how long it is kept, and how to change your mind or delete it.</p>
+<p><strong>First beta.</strong> The first test version of Slowly (through Apple TestFlight) is for invited adults aged 18 and over, on iPhone. In this beta we do not send notifications, and we do not charge anyone. <span class="todo">[OWNER: before publishing, confirm the billing switch is off on the live server.]</span></p>
+<p>Slowly gives general wellness guidance. It is not medical advice and it is not a medical device. Check with a doctor before making medical decisions.</p>
+
+<h2>What we collect</h2>
+<table>
+<tr><th>Data</th><th>Why</th></tr>
+<tr><td>Email, display name, and a password stored only as a hash. On Android, your Google account ID, email, name and picture if you use Google sign-in. A phone number if you verify one.</td><td>Your account and sign-in</td></tr>
+<tr><td>Age, sex, height, weight, goals, experience, equipment, days and times, health notes and conditions you tell us (including pregnancy or recent childbirth), food restrictions and preferences, who cooks, and what you can cook with</td><td>Building and adjusting your plans safely</td></tr>
+<tr><td>Workouts and sets, meals, water, sleep, bodyweight, morning check-ins and your notes</td><td>Your logs, history and progress</td></tr>
+<tr><td>Household name and food region, the names and age bands of people you add, invites, and what each member lets the family see</td><td>Running one plan for a home, with consent</td></tr>
+<tr><td>Wins you share, cheers, and, if you join a community, its name and members, your blocks and your reports. Communities are for adults only.</td><td>Family and community encouragement</td></tr>
+<tr><td>From Apple Health (iPhone) or Health Connect (Android), only if you turn it on and allow it: sleep and workouts saved by other apps. Apple Health asks for sleep and workouts separately, and you can allow one, both or neither. We read only; we never write to them. Sleep hours per night are saved to your account and are never shared with your family. Imported workouts stay on your phone.</td><td>Filling in Settle and Stride</td></tr>
+<tr><td>Meal photos, voice answers and plan files, only when you choose to add them. We keep the estimate or the words, not the photo, recording or file itself. A progress or profile photo you add is kept until you delete it.</td><td>Estimating meals, answering by voice, importing your own plan</td></tr>
+<tr><td>Plan, billing period, status, renewal date and the store's subscription ID (not used in the first beta, where purchases are off). Apple or Google take the payment; we never see your card, bank or UPI details.</td><td>Knowing which plan your home has</td></tr>
+<tr><td>A push token if you turn notifications on (we do not send notifications in the first beta), security events with IP address and device type, request logs, and error reports</td><td>Notifications, security and keeping the service working</td></tr>
+</table>
+<p>We do not collect your location or contacts. There are no ads and no ad trackers. We do not sell your data.</p>
+
+<h2>Google Gemini, a third-party AI service</h2>
+<p>Workout and meal plans, meal estimates, the setup chat, voice transcription and plan imports are made by Google's Gemini API. <strong>We ask before any of your personal data first goes to Gemini, and nothing is sent unless you say yes.</strong> Your answer is stored on our servers with its date.</p>
+<p>If you say yes, we send what the feature needs: the profile details above, your check-in notes, and the photos, words, recordings or files you add. That includes details for members with no login of their own, which follow the answer of the adult who set up the home.</p>
+<p><strong>If someone at home hasn't agreed, nothing about them goes to Gemini.</strong> The cook's menu is built without their food restrictions. Our servers still check each dish against those restrictions, and a dish that conflicts is held back instead of shown, so a home like this may see fewer dishes. Individual portions for a shared meal are only worked out when everyone eating it has agreed. Imported sleep can be part of what the check-in and plan features use.</p>
+<p>If you say no, setup uses simple questions on your phone and Slowly doesn't build AI plans or estimate meals. Logging, Water, Rest, your history and your family all keep working.</p>
+<p>You can change your answer at any time in the You tab, under Health and privacy: "AI planning with Google Gemini". A change stops new requests right away. It can't recall what was already sent, and plans already made stay on your account until you delete them.</p>
+<p>Google handles this data under its Gemini API terms. <span class="todo">[LAWYER AND OWNER: confirm the paid-tier terms apply to this project, what they say about training and retention, and describe them here. Do not promise "no training" until confirmed.]</span></p>
+
+<h2>Who else receives data</h2>
+<table>
+<tr><th>Provider</th><th>What, and when</th></tr>
+<tr><td>Google Cloud (hosting) and MongoDB Atlas (database)</td><td>All the data above. <span class="todo">[OWNER: confirm provider regions, including the database's.]</span></td></tr>
+<tr><td>A managed Redis provider</td><td>Short-lived rate limits and request keys. <span class="todo">[OWNER: name the provider.]</span></td></tr>
+<tr><td>Google Firebase Cloud Messaging and Apple Push Notification service</td><td>Your push token and the notification's fixed text. Notifications are never written by AI.</td></tr>
+<tr><td>Apple and Google stores</td><td>The subscription ID and a random account ID, when we check a purchase</td></tr>
+<tr><td>Google sign-in (Android only)</td><td>Your Google token, to verify it</td></tr>
+<tr><td>Email provider</td><td>Your email address, for password reset</td></tr>
+<tr><td>MSG91, only if phone codes are on</td><td>An Indian phone number and the code</td></tr>
+<tr><td>Sentry, for server errors</td><td>Error details without request bodies. <span class="todo">[OWNER: confirm whether Sentry is on, and its region.]</span></td></tr>
+</table>
+<p>Other members of your home see only what you allow. We may disclose data if the law requires it. <span class="todo">[LAWYER: confirm that each provider gives equal protection (Apple guideline 5.1.1(i)), and add cross-border transfer wording for each country you launch in.]</span></p>
+
+<h2>Children and teens</h2>
+<p>The first beta is for adults (18 and over) only; we invite only adults to it. The sections below describe the app as built for later releases. An adult can add children and teens to a home; a child's or teen's profile can be run by that adult. Children and teens can't join communities, share outside the family, or buy plans. <span class="todo">[LAWYER: decide supported ages, whether parental consent as built here is enough in each launch country, and whether a minor's data may go to Gemini at all. The app does not verify parents today.]</span></p>
+
+<h2>How long we keep it</h2>
+<table>
+<tr><th>Data</th><th>Kept for</th></tr>
+<tr><td>Account, health, logs, plans, household</td><td>Until you delete your account</td></tr>
+<tr><td>Security events (the time, what happened, your IP address and device type)</td><td>365 days from each event. When you delete your account, one event records the deletion. It holds your email address, IP address, device type and your old account number, and it is kept for 365 days.</td></tr>
+<tr><td>Store purchase records</td><td>After deletion, kept for refunds and tax without your household or store account ID, under a marker that still contains your old account number</td></tr>
+<tr><td>Store notifications</td><td>90 days</td></tr>
+<tr><td>Password reset links and sessions</td><td>30 minutes for reset links, 30 days for sign-in sessions</td></tr>
+<tr><td>Server logs and error reports, backups</td><td><span class="todo">[OWNER: set these periods.]</span></td></tr>
+</table>
+
+<h2>Your choices</h2>
+<ul>
+<li>Withdraw AI consent: You, then Health and privacy, then "AI planning with Google Gemini".</li>
+<li>Change what family can see: Family, then your sharing choices.</li>
+<li>Leave your home: You, then Leave this home. You keep your saved plan and history. Your family stops seeing your details, and your wins and cheers leave their feed.</li>
+<li>Turn off Apple Health or Health Connect in You, under Health and privacy, and notifications under Notifications and display.</li>
+<li>Correct your details in You, or ask us.</li>
+<li>Delete your account: You, then Delete account, or see <a href="/delete-account/">how to delete your account</a>. This cannot be undone. It does not cancel a store subscription; cancel that in the App Store or Google Play.</li>
+</ul>
+<p>To ask for a copy of your data, or for anything else, email <span class="todo">[SUPPORT EMAIL]</span>. <span class="todo">[LAWYER: add the legal rights, regulator and grievance contact that apply in each launch country, for example India's DPDP Act and, if offered there, the EU and UK GDPR. This draft does not claim compliance with any law.]</span></p>
+
+<h2>Security</h2>
+<p>Traffic is encrypted in transit. Passwords and reset and refresh tokens are stored only as hashes. No system is perfectly secure. <span class="todo">[LAWYER: breach-notice wording.]</span></p>
+
+<h2>Changes</h2>
+<p>We will post changes here. If what goes to Gemini changes, we ask you again in the app.</p>
+</body></html>

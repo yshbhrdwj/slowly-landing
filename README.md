@@ -26,6 +26,10 @@ The old form submitted to the placeholder `https://formspree.io/f/your-id-here`.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
+The launch pages `/privacy/`, `/terms/`, `/support/`, `/delete-account/`, and `/join/` come from `Slowly/docs/compliance/public/`. With Jekyll 3.10.0 on `PATH`, run `python3 scripts/verify-public-pages.py` to verify the preview build.
+
+Before publishing, confirm the legal details and complete review. The release build must replace `REPLACE_WITH_TEAM_ID` in the built association file. The current branch-based GitHub Pages build does not perform that substitution or route `/join/<code>` to `/join/`.
+
 Existing brand source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
 
 ## Optional verification tools

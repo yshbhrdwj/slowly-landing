@@ -1,5 +1,7 @@
 # GitHub Pages serves only the static website and brand assets.
 # Keep development tooling and review evidence out of the published site.
+include:
+  - .well-known
 exclude:
   - README.md
   - docs
