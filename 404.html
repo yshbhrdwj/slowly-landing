@@ -1,0 +1,27 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found | Slowly</title><link rel="stylesheet" href="/style.css" /></head>
+<body>
+<main id="missing-page">
+  <h1>Page not found</h1>
+  <p><a href="/">Back to Slowly</a></p>
+</main>
+<template id="join-invite">
+  <main>
+    {% include join-content.html %}
+  </main>
+</template>
+<script>
+  const invite = /^\/join\/([A-Za-z0-9]{6,16})\/?$/.exec(location.pathname)
+  if (invite) {
+    const page = document.getElementById('join-invite').content.cloneNode(true)
+    page.querySelector('#code').textContent = invite[1].toUpperCase()
+    document.getElementById('missing-page').replaceWith(page)
+    document.title = 'Join on Slowly'
+  }
+</script>
+</body></html>
