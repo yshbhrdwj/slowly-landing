@@ -28,7 +28,9 @@ GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical
 
 The launch pages `/privacy/`, `/terms/`, `/support/`, `/delete-account/`, and `/join/` come from `Slowly/docs/compliance/public/`. With Jekyll 3.10.0 on `PATH`, run `python3 scripts/verify-public-pages.py` to verify the preview build.
 
-Before publishing, confirm the legal details and complete review. The release build must replace `REPLACE_WITH_TEAM_ID` in the built association file. The current branch-based GitHub Pages build does not perform that substitution or route `/join/<code>` to `/join/`.
+Before publishing, confirm the legal details and complete review. Fill in `REPLACE_WITH_TEAM_ID` in `.well-known/apple-app-site-association` once the Team ID is approved for use.
+
+For an invite link such as `/join/AB12CD34`, GitHub Pages serves `404.html` with status 404. The page shows the invite and code in the browser. Other missing URLs show the usual page-not-found message. Use `jekyll serve` to preview this behavior.
 
 Existing brand source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
 

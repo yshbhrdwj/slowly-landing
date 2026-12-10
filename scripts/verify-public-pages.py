@@ -5,17 +5,19 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from urllib.error import HTTPError
+from urllib.request import urlopen
 
 
 class PublicPagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root = Path(__file__).resolve().parents[1]
-        scratch = root / ".qa"
+        cls.root = Path(__file__).resolve().parents[1]
+        scratch = cls.root / ".qa"
         scratch.mkdir(exist_ok=True)
         output = cls.enterClassContext(tempfile.TemporaryDirectory(dir=scratch))
         cls.site = Path(output)
-        subprocess.run(["jekyll", "build", "--destination", output], cwd=root, check=True)
+        subprocess.run(["jekyll", "build", "--destination", output], cwd=cls.root, check=True)
 
     def test_each_public_route_has_its_own_page(self):
         for route, title in {
@@ -37,6 +39,35 @@ class PublicPagesTest(unittest.TestCase):
         self.assertEqual(len(details), 1)
         self.assertEqual(details[0]["appIDs"], ["REPLACE_WITH_TEAM_ID.com.slowly.app"])
         self.assertEqual([part["/"] for part in details[0]["components"]], ["/join/*"])
+
+    def test_invite_url_serves_the_join_fallback_with_http_404(self):
+        command = [
+            "jekyll", "serve", "--host", "127.0.0.1", "--port", "0",
+            "--destination", str(self.site), "--skip-initial-build", "--no-watch",
+        ]
+        with subprocess.Popen(
+            command, cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        ) as preview:
+            try:
+                address = ""
+                for line in preview.stdout:
+                    if "Server address:" in line:
+                        address = line.split("Server address:", 1)[1].strip().rstrip("/")
+                    if "Server running" in line:
+                        break
+                else:
+                    self.fail("Jekyll preview exited before it could serve the invite URL")
+
+                self.assertTrue(address, "Jekyll preview did not report its address")
+                with self.assertRaises(HTTPError) as error, urlopen(f"{address}/join/AB12CD34", timeout=5):
+                    pass
+                with error.exception as response:
+                    self.assertEqual(response.code, 404)
+                    page = response.read().decode("utf-8")
+                self.assertIn("You've been invited to Slowly", page)
+                self.assertIn('id="code"', page)
+            finally:
+                preview.terminate()
 
 
 if __name__ == "__main__":
