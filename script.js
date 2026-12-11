@@ -108,4 +108,74 @@
     });
   }
 
+  const form = document.getElementById("waitlist-form");
+  if (form) {
+    const input = form.elements.email;
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("waitlist-status");
+    const show = (text, kind) => {
+      status.textContent = text;
+      status.dataset.kind = kind;
+    };
+    const showInvalid = () => {
+      input.setAttribute("aria-invalid", "true");
+      show("Please check your email address. It should look like name@example.com.", "error");
+      input.focus();
+    };
+
+    input.addEventListener("input", () => {
+      input.removeAttribute("aria-invalid");
+      show("", "");
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      const email = input.value.trim();
+      if (!input.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showInvalid();
+        return;
+      }
+      if (form.elements.website.value) {
+        show("You’re on the list. We’ll email you when Slowly Health launches.", "success");
+        return;
+      }
+      if (!navigator.onLine) {
+        show("You’re offline. Reconnect and try again.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Joining…";
+      show("", "");
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: "POST",
+          body: new URLSearchParams({ email }),
+        });
+        if (!response.ok) throw new Error("Waitlist request failed");
+        const result = await response.json();
+        if (result.ok === true) {
+          form.reset();
+          show("You’re on the list. We’ll email you when Slowly Health launches.", "success");
+        } else if (result.error === "invalid_email") {
+          showInvalid();
+        } else {
+          throw new Error("Waitlist signup rejected");
+        }
+      } catch {
+        show(
+          navigator.onLine
+            ? "We couldn’t save your email. Please try again."
+            : "You’re offline. Reconnect and try again.",
+          "error",
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = "Join the waitlist";
+      }
+    });
+    form.hidden = false;
+    document.getElementById("waitlist-fallback").hidden = true;
+  }
 })();

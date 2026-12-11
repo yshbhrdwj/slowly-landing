@@ -25,12 +25,6 @@ async function verifyPages(browser) {
     assert.equal(await page.getByText(
       "Accounts are for adults 18+. Adults can add profiles for children they look after.",
     ).isVisible(), true);
-    const isLegalDraft = await page.locator("#waitlist-form").count() === 1;
-    if (!isLegalDraft) {
-      const waitlist = page.locator('#waitlist a.button');
-      assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
-    }
-
     assert.equal((await page.goto(origin + "/support")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Support", level: 1 }).count(), 1);
     assert.doesNotMatch(await page.locator("main").innerText(), /\b(?:free|no in-app purchases)\b/i);
@@ -66,6 +60,9 @@ async function verifyPages(browser) {
     assert.equal(await inviteHelp.isVisible(), true);
     assert.equal(await inviteHelp.getAttribute("href"), "/support");
     await noJs.goto(origin);
+    const waitlist = noJs.locator("#waitlist a.button");
+    assert.equal(await waitlist.isVisible(), true);
+    assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
   } finally {
     await noJs.close();
