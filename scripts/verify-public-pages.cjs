@@ -1,0 +1,119 @@
+const assert = require("node:assert/strict");
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+
+const origin = process.argv[2];
+const contact = "support@slowly.health";
+
+async function verifyPages(browser) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (response.status() >= 400 && response.request().resourceType() !== "document") {
+      errors.push(`${response.status()} ${response.url()}`);
+    }
+  });
+
+  try {
+    assert.equal((await page.goto(origin)).status(), 200);
+    assert.equal(await page.locator('[role="tab"]').count(), 5);
+    const socialImage = new URL(await page.locator('meta[property="og:image"]').getAttribute("content"));
+    const imageResponse = await page.request.get(origin + socialImage.pathname);
+    assert.equal(imageResponse.status(), 200);
+    assert.match(imageResponse.headers()["content-type"], /^image\/png\b/);
+    await page.getByText("Who is Slowly Health for?").click();
+    assert.equal(await page.getByText(
+      "Accounts are for adults 18+. Adults can add profiles for children they look after.",
+    ).isVisible(), true);
+    const isLegalDraft = await page.locator("#waitlist-form").count() === 1;
+    if (!isLegalDraft) {
+      const waitlist = page.locator('#waitlist a.button');
+      assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
+    }
+
+    assert.equal((await page.goto(origin + "/support")).status(), 200);
+    assert.equal(await page.getByRole("heading", { name: "Support", level: 1 }).count(), 1);
+    assert.doesNotMatch(await page.locator("main").innerText(), /\b(?:free|no in-app purchases)\b/i);
+    assert.equal(await page.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
+    assert.equal((await page.goto(origin + "/404.html")).status(), 200);
+    assert.equal(await page.getByRole("heading", { name: "Page not found" }).isVisible(), true);
+
+    for (const path of ["/join/ABC123", "/join/aBc123/"]) {
+      assert.equal((await page.goto(origin + path)).status(), 404, path);
+      assert.equal(await page.getByRole("heading", { name: "You've been invited to Slowly" }).isVisible(), true, path);
+      assert.equal(await page.locator("#code").innerText(), "ABC123", path);
+      assert.equal(await page.getByRole("heading", { name: "Page not found" }).count(), 0, path);
+    }
+
+    for (const path of ["/join/", "/join/ABC%21123", "/join/12345678901234567", "/other/ABC123", "/join/ABC123/extra"]) {
+      assert.equal((await page.goto(origin + path)).status(), 404, path);
+      assert.equal(await page.getByRole("heading", { name: "Page not found" }).isVisible(), true, path);
+      assert.equal(await page.locator("#code:visible").count(), 0, path);
+    }
+
+    await page.goto(origin + "/join/ABC123");
+    assert.equal(await page.locator('link[href="/styles.css"]').evaluate((link) => !!link.sheet), true);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+
+  const noJs = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    assert.equal((await noJs.goto(origin + "/join/ABC123")).status(), 404);
+    assert.equal(await noJs.getByRole("heading", { name: "Page not found" }).isVisible(), true);
+    const inviteHelp = noJs.getByRole("link", { name: "get help with your invite" });
+    assert.equal(await inviteHelp.isVisible(), true);
+    assert.equal(await inviteHelp.getAttribute("href"), "/support");
+    await noJs.goto(origin);
+    assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
+  } finally {
+    await noJs.close();
+  }
+}
+
+async function verifyAccessibility(browser, axePath) {
+  let count = 0;
+  for (const colorScheme of ["light", "dark"]) {
+    for (const width of [390, 1440]) {
+      const context = await browser.newContext({
+        colorScheme, viewport: { width, height: 900 }, reducedMotion: "reduce",
+      });
+      try {
+        for (const path of ["/", "/support", "/join/ABC123", "/404.html"]) {
+          const page = await context.newPage();
+          await page.goto(origin + path, { waitUntil: "networkidle" });
+          await page.addScriptTag({ path: axePath });
+          const violations = await page.evaluate(async () => {
+            const result = await axe.run({
+              runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],
+            });
+            return result.violations.map(({ id, nodes }) => ({
+              id, targets: nodes.map(({ target }) => target),
+            }));
+          });
+          assert.deepEqual(violations, [], `${path} ${width}px ${colorScheme}`);
+          await page.close();
+          count++;
+        }
+      } finally {
+        await context.close();
+      }
+    }
+  }
+  console.log(`PASS: axe, zero violations across ${count} page/viewport/theme combinations`);
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    await verifyPages(browser);
+    if (process.env.AXE_PATH) await verifyAccessibility(browser, process.env.AXE_PATH);
+    console.log("PASS: home, support, 404, invite routes, CSS and no-JavaScript fallback");
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

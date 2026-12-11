@@ -1,5 +1,5 @@
 /* Progressive enhancement: local theme, keyboard-accessible product tour,
-   and one-time section reveals. No signup data or analytics are collected. */
+   and one-time section reveals. No analytics. */
 (() => {
   const root = document.documentElement;
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");
@@ -15,8 +15,10 @@
       img.src = `${base}.webp`;
       img.srcset = `${base}-520.webp 520w, ${base}.webp 780w`;
       const source = img.parentElement.querySelector("source");
-      source.media = "all";
-      source.srcset = img.srcset;
+      if (source) {
+        source.media = "all";
+        source.srcset = img.srcset;
+      }
     });
     themeButton.textContent = theme === "dark" ? "Light" : "Dark";
     themeButton.setAttribute(
@@ -105,4 +107,5 @@
       }
     });
   }
+
 })();

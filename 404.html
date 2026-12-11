@@ -1,0 +1,86 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Page not found | Slowly Health</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly Health, home"
+        ><img src="/assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-health"> health</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          Light mode
+        </button>
+        <a class="button-quiet" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+    <main id="content" class="legal wrap">
+      <div id="missing-page">
+        <h1>Page not found</h1>
+        <p><a href="/">Back to Slowly Health</a></p>
+        <noscript>
+          <p>
+            Following a Slowly invite? Open Slowly and enter the code from your
+            invite, or <a href="/support">get help with your invite</a>.
+          </p>
+        </noscript>
+      </div>
+      <template id="join-invite">
+        {% include join-content.html %}
+      </template>
+    </main>
+    <script>
+      const invite = /^\/join\/([A-Za-z0-9]{6,16})\/?$/.exec(location.pathname);
+      if (invite) {
+        const content = document.getElementById("join-invite").content.cloneNode(true);
+        content.querySelector("#code").textContent = invite[1].toUpperCase();
+        document.getElementById("missing-page").replaceWith(content);
+        document.title = "Join on Slowly | Slowly Health";
+      }
+    </script>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly Health, home"
+          ><img src="/assets/slowly-mark.svg" alt="" width="34" height="34" /><span
+            >slowly<span class="brand-health"> health</span></span
+          ></a
+        >
+        <p>Informational, not medical advice.</p>
+        <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+      </div>
+      <nav class="footer-links" aria-label="Support">
+        <a href="/support">Support</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 Slowly Health</span><span>Health, at human speed.</span
+        ><a href="#content">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

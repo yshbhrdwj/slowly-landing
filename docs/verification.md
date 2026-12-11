@@ -49,7 +49,7 @@ Machine-readable summaries: [browser checks](verification/browser-checks.json), 
 
 ## Remaining launch gaps
 
-- **No configured hosted signup endpoint.** The old Formspree URL was a placeholder. The new CTA explicitly opens an email request to the existing `hi@slowly.app` address; inbox deliverability was not tested, and no message was sent.
+- **No configured hosted signup endpoint.** The old Formspree URL was a placeholder. The CTA opens an email request using the contact address configured for the site. Inbox delivery was unverified.
 - **Production domain resolved.** GitHub Pages settings confirm `https://slowly.health/`; canonical, OG, and social-image URLs now match.
 - **Beta availability only.** No verified public store URLs or pricing were available. Watch/running remains outside the marketing claims because its readiness checks are incomplete.
 
