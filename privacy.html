@@ -1,0 +1,158 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Privacy policy | Slowly Health</title>
+    <meta name="description" content="What Slowly Health collects, why, who receives it, and how to delete it. Includes the website waitlist." />
+    <link rel="canonical" href="https://slowly.health/privacy" />
+    <link rel="icon" type="image/svg+xml" href="/assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly Health, home"
+        ><img src="/assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-health"> health</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          Light mode
+        </button>
+        <a class="button-quiet" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+    <main id="content" class="legal wrap">
+      <div class="note draft" id="draft-banner" role="note"><strong>Draft. Not legal advice and not ready to publish.</strong> A lawyer must review this page. Fill in or remove every highlighted item, then delete this box.</div>
+      <h1>Privacy policy</h1>
+      <p class="meta">Effective: <span class="todo">[OWNER: EFFECTIVE DATE]</span></p>
+      <p>Slowly Health is run by <span class="todo">[LAWYER: YOUR LEGAL NAME]</span>, <span class="todo">[LAWYER: YOUR POSTAL ADDRESS]</span> ("we"). This policy says what the Slowly Health iPhone app, its servers and this website collect, why, who receives it, how long it is kept, and how to change your mind or delete it.</p>
+      <p>Slowly Health gives general wellness guidance. It is informational, not medical advice, and it is not a medical device. Check with a doctor before making medical decisions.</p>
+
+      <h2 id="waitlist">The waitlist on this website</h2>
+      <p>If you join the waitlist on slowly.health, we keep:</p>
+      <ul>
+        <li>your email address,</li>
+        <li>the date and time you joined, and</li>
+        <li>which version of the sign-up wording you saw.</li>
+      </ul>
+      <p><strong>Why:</strong> to invite you to the iPhone beta and to tell you when Slowly Health launches. We don't use it for anything else, we don't add you to other lists, and we don't sell or share it.</p>
+      <p><strong>Where:</strong> in a Google Sheet in our Google account, so Google stores it for us.</p>
+      <p><strong>How long:</strong> until you ask us to remove it, or until we close the waitlist, whichever comes first.</p>
+      <p><strong>To be removed:</strong> email <a href="mailto:{{ site.contact_email }}?subject=Remove%20me%20from%20the%20waitlist">{{ site.contact_email }}</a> from that address with the subject "Remove me from the waitlist", or reply to any waitlist email. We delete it from the list.</p>
+
+      <h2>This website</h2>
+      <p>This website is hosted by GitHub Pages. GitHub receives your IP address to deliver the pages and keep them secure. The site sets no cookies and has no analytics or ad trackers. Your light or dark theme choice is saved only in your own browser.</p>
+
+      <h2>What the app collects</h2>
+      <table>
+        <tr><th>Data</th><th>Why</th></tr>
+        <tr><td>Email, display name, and a password stored only as a hash. A phone number, only if you choose to verify one.</td><td>Your account and sign-in</td></tr>
+        <tr><td>Age, sex, height, weight, goals, experience, equipment, days and times, health notes and conditions you tell us, food restrictions and preferences, who cooks, and what you can cook with</td><td>Building and adjusting your plans safely</td></tr>
+        <tr><td>Workouts and sets, meals, water, sleep, bodyweight, morning check-ins and your notes</td><td>Your logs, history and progress</td></tr>
+        <tr><td>Household name and food region, the names and age bands of people you add, invites, and what each member lets the family see</td><td>Running one plan for a home, with consent</td></tr>
+        <tr><td>Wins you share and cheers. If communities are turned on and you join one: its name and members, your blocks and your reports. Communities are for people 18 and over.</td><td>Family and community encouragement</td></tr>
+        <tr><td>From Apple Health, only if you turn it on: sleep and workouts saved by other apps. We only read; we never write to Apple Health. Sleep hours per night are saved to your account. Imported workouts stay on your phone.</td><td>Filling in Settle and Stride</td></tr>
+        <tr><td>Meal photos, voice answers and plan files, only when you choose to add them. We keep the estimate or the words, not the photo, recording or file itself. A progress or profile photo you add is kept until you delete it.</td><td>Estimating meals, answering by voice, importing your own plan</td></tr>
+        <tr><td>A push token if you turn notifications on. Security events with your IP address and your device and app details (the user-agent). Request logs and error reports.</td><td>Notifications, security and keeping the service working</td></tr>
+      </table>
+      <p>The app does not collect your location or contacts. It uses the camera, photos and microphone only when you choose to. There are no ads and no ad or analytics trackers. We do not sell your data.</p>
+
+      <h2>Google Gemini, a third-party AI service</h2>
+      <p>Workout and meal plans, meal estimates, the setup chat, voice transcription and plan imports are made by Google's Gemini API. <strong>We ask before any of your personal data first goes to Gemini, and nothing is sent unless you say yes.</strong> Your answer is stored on our servers with its date.</p>
+      <p>If you say yes, we send what the feature needs: the profile details above, your check-in notes, and the photos, words, recordings or files you add. That includes details for people at home without a login of their own, which follow the answer of the adult who set up the home.</p>
+      <p><strong>If someone at home hasn't agreed, nothing about them goes to Gemini.</strong> The cook's menu is then built without their food restrictions. Our servers still check each dish against those restrictions, and a dish that conflicts is held back instead of shown, so a home like this may see fewer dishes. Individual portions for a shared meal are only worked out when everyone eating it has agreed. Imported sleep can be part of what the check-in and plan features use.</p>
+      <p>If you say no, setup uses simple questions on your phone and Slowly Health doesn't build AI plans or estimate meals. Logging, water, rest, your history and your family all keep working.</p>
+      <p>You can change your answer at any time in the You tab, under Health and privacy: "AI planning with Google Gemini". A change stops new requests right away. It can't recall what was already sent, and plans already made stay on your account until you delete them.</p>
+      <p>Google handles this data under its Gemini API terms. <span class="todo">[LAWYER AND OWNER: confirm the paid-tier terms apply to this project, what they say about training and retention, and describe them here. Do not promise "no training" until confirmed.]</span></p>
+
+      <h2>What your family can see</h2>
+      <p>Other members of your home see only what you allow, in the You tab, under Health and privacy: "What family can see". Nothing is shared until you answer the family sharing question. In that question, your plan, logs and Stride, Savour, Sip and Settle progress start ticked, so they are shared unless you untick them; your check-in answers start unticked. Your sleep hours are visible to family only while "See Settle &amp; sleep" is on. You can change any of these at any time. The family feed only ever shows wins you finished, never a miss.</p>
+
+      <h2>Who else receives data</h2>
+      <table>
+        <tr><th>Provider</th><th>What, and when</th></tr>
+        <tr><td>Google Cloud (hosting, in Mumbai, India) and MongoDB Atlas (database)</td><td>All the app data above. <span class="todo">[OWNER: confirm the MongoDB Atlas region.]</span></td></tr>
+        <tr><td>Upstash (managed Redis)</td><td>Short-lived rate limits and request keys</td></tr>
+        <tr><td>Google Gemini API</td><td>Only with your consent, as described above</td></tr>
+        <tr><td>Google Firebase Cloud Messaging and Apple Push Notification service</td><td>Your push token and the notification's fixed text, if you turn notifications on. Notifications are never written by AI.</td></tr>
+        <tr><td>Our email provider</td><td>Your email address, to send password reset codes. <span class="todo">[OWNER: name the email provider.]</span></td></tr>
+        <tr><td>MSG91</td><td>An Indian phone number and a one-time code, only if you choose to verify a phone number</td></tr>
+        <tr><td>Sentry</td><td>Server error details without request bodies. <span class="todo">[OWNER: confirm whether Sentry is on, and its region; remove this row if it is off.]</span></td></tr>
+        <tr><td>Google (Sheets)</td><td>Waitlist emails from this website, as described above</td></tr>
+        <tr><td>GitHub Pages</td><td>Visitors' IP addresses, to serve this website</td></tr>
+      </table>
+      <p>We may disclose data if the law requires it. <span class="todo">[LAWYER: confirm that each provider gives equal protection (Apple guideline 5.1.1(i)), and add cross-border transfer wording for each country you launch in.]</span></p>
+
+      <h2>Age</h2>
+      <p>Slowly Health accounts are for adults, 18 and over. In the app, an adult can add people they live with as profiles they manage, and a profile can record a child's or teen's age band. Children and teens can't join communities or share outside the family. <span class="todo">[LAWYER: decide whether managed profiles for under-18s are allowed during the beta, whether parental consent as built is enough in each launch country, and whether a minor's data may go to Gemini at all. The app does not verify parents or ages today.]</span></p>
+
+      <h2>How long we keep it</h2>
+      <table>
+        <tr><th>Data</th><th>Kept for</th></tr>
+        <tr><td>Account, health, logs, plans, household</td><td>Until you delete your account</td></tr>
+        <tr><td>Security events, including records of your AI consent answers</td><td>365 days, including after you delete your account</td></tr>
+        <tr><td>Password reset codes</td><td>30 minutes</td></tr>
+        <tr><td>Sign-in sessions</td><td>90 days unless you sign out sooner</td></tr>
+        <tr><td>Waitlist emails</td><td>Until you ask us to remove yours, or until we close the waitlist</td></tr>
+        <tr><td>Server logs and error reports, backups</td><td><span class="todo">[OWNER: set these periods.]</span></td></tr>
+      </table>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>Withdraw AI consent: the You tab, Health and privacy, "AI planning with Google Gemini".</li>
+        <li>Change what family can see: the You tab, Health and privacy, "What family can see".</li>
+        <li>Leave a home someone else set up: the You tab, "Leave this home". You keep your saved plan and history. Your family stops seeing your details, and your wins and cheers leave their feed.</li>
+        <li>Turn off Apple Health in the You tab under Health and privacy, and notifications under Notifications and display, or in your iPhone's Settings.</li>
+        <li>Correct your details in the You tab, or ask us.</li>
+        <li>Delete your account: the You tab, then "Delete account" at the bottom. See <a href="/delete-account">how to delete your account</a>. This cannot be undone.</li>
+      </ul>
+      <p>To ask for a copy of your data, or for anything else, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>. <span class="todo">[LAWYER: add the legal rights, regulator and grievance contact that apply in each launch country, for example India's DPDP Act and, if offered there, the EU and UK GDPR. This draft does not claim compliance with any law.]</span></p>
+
+      <h2>Security</h2>
+      <p>Traffic is encrypted in transit. Passwords and reset and sign-in tokens are stored only as hashes. No system is perfectly secure. <span class="todo">[LAWYER: breach-notice wording.]</span></p>
+
+      <h2>Changes</h2>
+      <p>We will post changes here. If what goes to Gemini changes, we ask you again in the app.</p>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly Health, home"
+          ><img src="/assets/slowly-mark.svg" alt="" width="34" height="34" /><span
+            >slowly<span class="brand-health"> health</span></span
+          ></a
+        >
+        <p>Informational, not medical advice.</p>
+        <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+      </div>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a
+        ><a href="/support">Support</a
+        ><a href="/delete-account">Delete your account</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 {{ site.legal_name }}</span><span>Health, at human speed.</span
+        ><a href="#content">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

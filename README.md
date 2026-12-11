@@ -24,7 +24,9 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 ## Waitlist and deployment
 
-The waitlist link opens the visitor’s email app. The website itself stores no email addresses. `contact_email` in `_config.yml` supplies the support and waitlist links.
+The draft waitlist stores email addresses through the Google Apps Script documented in `waitlist/README.md`. The form points to the waitlist section of the draft privacy policy for consent information. `contact_email` in `_config.yml` supplies site-wide contact links.
+
+Privacy, terms and account deletion have 20 open text blanks in these drafts. The legal copyright holder is also pending. Complete the review and resolve all placeholders before publishing. Run `node --test waitlist/apps-script.test.cjs` for the Apps Script tests and `node waitlist/verify-browser.cjs http://127.0.0.1:4173` against the local Jekyll preview for the mocked browser flow.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 

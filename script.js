@@ -108,4 +108,70 @@
     });
   }
 
+  const form = document.getElementById("waitlist-form");
+  if (form) {
+    const input = form.elements.email;
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("waitlist-status");
+    const endpoint = form.getAttribute("action");
+    const openedAt = Date.now();
+    const show = (text, kind) => {
+      status.textContent = text;
+      status.dataset.kind = kind;
+    };
+    input.addEventListener("input", () => {
+      if (status.dataset.kind === "error") {
+        input.removeAttribute("aria-invalid");
+        show("", "");
+      }
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const email = input.value.trim();
+      if (!input.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        input.setAttribute("aria-invalid", "true");
+        show("Please check your email address. It should look like name@example.com.", "error");
+        input.focus();
+        return;
+      }
+      // Hidden field filled, or sent faster than a person can type: look done, send nothing.
+      if (form.elements.website.value || Date.now() - openedAt < 1500) {
+        show("You’re on the list. We’ll email you when there’s a spot.", "success");
+        return;
+      }
+      if (!/^https?:\/\//.test(endpoint)) {
+        show(`Sign-up isn’t connected yet. Please email ${form.dataset.contactEmail} instead.`, "error");
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Joining…";
+      show("", "");
+      try {
+        const body = new URLSearchParams({
+          email,
+          website: "",
+          consent: form.elements.consent.value,
+          source: "landing",
+        });
+        const response = await fetch(endpoint, { method: "POST", body });
+        const result = await response.json();
+        if (result.ok) {
+          form.reset();
+          show(`You’re on the list. We’ll email ${email} when there’s a spot in the beta.`, "success");
+        } else if (result.error === "invalid_email") {
+          input.setAttribute("aria-invalid", "true");
+          show("Please check your email address. It should look like name@example.com.", "error");
+          input.focus();
+        } else {
+          throw new Error(result.error);
+        }
+      } catch (_) {
+        show(`That didn’t go through. Check your connection and try again, or email ${form.dataset.contactEmail}.`, "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Join the waitlist";
+      }
+    });
+  }
 })();

@@ -1,0 +1,82 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Delete your account | Slowly Health</title>
+    <meta name="description" content="How to delete your Slowly Health account and what is deleted or kept." />
+    <link rel="canonical" href="https://slowly.health/delete-account" />
+    <link rel="icon" type="image/svg+xml" href="/assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly Health, home"
+        ><img src="/assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-health"> health</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          Light mode
+        </button>
+        <a class="button-quiet" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+    <main id="content" class="legal wrap">
+      <div class="note draft" id="draft-banner" role="note"><strong>Draft. Not legal advice and not ready to publish.</strong> A lawyer must review this page. Fill in or remove every highlighted item, then delete this box.</div>
+      <h1>Delete your account</h1>
+      <p>You can delete your Slowly Health account and its data at any time. This cannot be undone.</p>
+      <div class="note" role="note"><strong>In the app:</strong> open the You tab, scroll to the bottom, tap "Delete account", then "Yes, delete my account".</div>
+      <p><strong>Can't open the app?</strong> Email <a href="mailto:{{ site.contact_email }}?subject=Delete%20my%20Slowly%20Health%20account">{{ site.contact_email }}</a> from the address on your account, with the subject "Delete my Slowly Health account". We will check it is you and complete it within <span class="todo">[OWNER: NUMBER OF DAYS YOU COMMIT TO]</span> days.</p>
+      <h2>What is deleted</h2>
+      <p>Your account, profile, health details, plans, logs, photos, check-ins, community wins, your cheers, blocks and reports, invites, sign-in sessions and the AI consent answer stored on your account. You are removed from your household. If you set up the household, the people you added without their own login are deleted too. A community you started passes to its longest-standing adult member, or closes if there is none.</p>
+      <p>Cheers you gave on other people's family updates can remain on those updates.</p>
+      <h2>What is kept</h2>
+      <ul>
+        <li>Security events for up to 365 days. These include one recording the deletion with your email address, and records of your AI consent answers.</li>
+        <li>Backups, until they age out in <span class="todo">[OWNER: BACKUP RETENTION PERIOD]</span>.</li>
+      </ul>
+      <h2>On the waitlist?</h2>
+      <p>The website waitlist is separate from the app. To be removed from it, email us with the subject "Remove me from the waitlist".</p>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly Health, home"
+          ><img src="/assets/slowly-mark.svg" alt="" width="34" height="34" /><span
+            >slowly<span class="brand-health"> health</span></span
+          ></a
+        >
+        <p>Informational, not medical advice.</p>
+        <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+      </div>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a
+        ><a href="/support">Support</a
+        ><a href="/delete-account">Delete your account</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 {{ site.legal_name }}</span><span>Health, at human speed.</span
+        ><a href="#content">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
