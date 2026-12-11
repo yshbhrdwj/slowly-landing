@@ -17,6 +17,10 @@ async function verifyPages(browser) {
   try {
     assert.equal((await page.goto(origin)).status(), 200);
     assert.equal(await page.locator('[role="tab"]').count(), 5);
+    const socialImage = new URL(await page.locator('meta[property="og:image"]').getAttribute("content"));
+    const imageResponse = await page.request.get(origin + socialImage.pathname);
+    assert.equal(imageResponse.status(), 200);
+    assert.match(imageResponse.headers()["content-type"], /^image\/png\b/);
     await page.getByText("Who is Slowly Health for?").click();
     assert.equal(await page.getByText(
       "Accounts are for adults 18+. Adults can add profiles for children they look after.",
@@ -29,6 +33,7 @@ async function verifyPages(browser) {
 
     assert.equal((await page.goto(origin + "/support")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Support", level: 1 }).count(), 1);
+    assert.doesNotMatch(await page.locator("main").innerText(), /\b(?:free|no in-app purchases)\b/i);
     assert.equal(await page.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
     assert.equal((await page.goto(origin + "/404.html")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Page not found" }).isVisible(), true);
@@ -57,6 +62,9 @@ async function verifyPages(browser) {
   try {
     assert.equal((await noJs.goto(origin + "/join/ABC123")).status(), 404);
     assert.equal(await noJs.getByRole("heading", { name: "Page not found" }).isVisible(), true);
+    const inviteHelp = noJs.getByRole("link", { name: "get help with your invite" });
+    assert.equal(await inviteHelp.isVisible(), true);
+    assert.equal(await inviteHelp.getAttribute("href"), "/support");
     await noJs.goto(origin);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
   } finally {
