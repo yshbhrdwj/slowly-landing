@@ -1,0 +1,78 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Support | Slowly Health</title>
+    <meta name="description" content="Get help with Slowly Health: the beta, AI settings, family sharing and your account." />
+    <link rel="canonical" href="https://slowly.health/support" />
+    <link rel="icon" type="image/svg+xml" href="/assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly Health, home"
+        ><img src="/assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-health"> health</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          Light mode
+        </button>
+        <a class="button-quiet" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+    <main id="content" class="legal wrap">
+      <h1>Support</h1>
+      <p>Email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>. Please don't send health details you don't need to.</p>
+      <div class="note" role="note"><strong>In an emergency, call 112 or your local emergency number.</strong> Slowly Health can't give medical help.</div>
+
+      <h2>Common questions</h2>
+      <p><strong>How do I get the app?</strong> Slowly is coming to iPhone first through Apple’s TestFlight. <a href="/#waitlist">Join the waitlist</a> and we'll email you an invite. There's no Android version yet.</p>
+      <p><strong>Does it cost anything?</strong> The planned iPhone beta is free.</p>
+      <p><strong>How do I turn AI off?</strong> Open the You tab, then Health and privacy, then "AI planning with Google Gemini". Your logs and history stay.</p>
+      <p><strong>How do I choose what my family sees?</strong> Open the You tab, then Health and privacy, then "What family can see". Nothing is shared until you answer the family sharing question, and you can change each item at any time.</p>
+      <p><strong>I joined the wrong home, or need to leave one.</strong> If someone else set up the home, open the You tab and tap "Leave this home". You keep your saved plan and history, and your family stops seeing your updates. If you set up the home, email us.</p>
+      <p><strong>An invite link didn't open the app.</strong> Open Slowly and enter the code from the invite instead.</p>
+      <p><strong>I forgot my password.</strong> On the sign-in screen, tap "Forgot password?". We email you a code that works for 30 minutes.</p>
+      <p><strong>How do I leave the waitlist?</strong> Email us from that address with the subject "Remove me from the waitlist".</p>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly Health, home"
+          ><img src="/assets/slowly-mark.svg" alt="" width="34" height="34" /><span
+            >slowly<span class="brand-health"> health</span></span
+          ></a
+        >
+        <p>Informational, not medical advice.</p>
+        <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+      </div>
+      <nav class="footer-links" aria-label="Support">
+        <a href="/support">Support</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 Slowly Health</span><span>Health, at human speed.</span
+        ><a href="#content">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

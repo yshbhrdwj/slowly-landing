@@ -32,13 +32,13 @@ const assert = require("node:assert/strict");
         true,
         `overflow ${width} ${theme}`
       );
-      for (const tab of ["move", "fuel", "family", "progress"]) {
+      for (const tab of ["move", "fuel", "family", "progress", "calendar"]) {
         await page.locator(`#tab-${tab}`).click();
         await page.waitForLoadState("networkidle");
         assert.equal(await page.locator(`#panel-${tab}`).isVisible(), true);
         assert.equal(await page.locator("[role=tabpanel]:visible").count(), 1);
       }
-      await page.locator("#tab-progress").press("Home");
+      await page.locator("#tab-calendar").press("Home");
       assert.equal(
         await page.locator("#tab-move").getAttribute("aria-selected"),
         "true"
@@ -50,7 +50,7 @@ const assert = require("node:assert/strict");
       );
       await page.locator("#tab-fuel").press("End");
       assert.equal(
-        await page.locator("#tab-progress").getAttribute("aria-selected"),
+        await page.locator("#tab-calendar").getAttribute("aria-selected"),
         "true"
       );
       await page.locator("#tab-move").click();
@@ -105,7 +105,7 @@ const assert = require("node:assert/strict");
   });
   const page = await nojs.newPage();
   await page.goto(process.env.PREVIEW_URL || "http://127.0.0.1:4173");
-  assert.equal(await page.locator("[role=tabpanel]:visible").count(), 4);
+  assert.equal(await page.locator("[role=tabpanel]:visible").count(), 5);
   assert.equal(
     await page.locator('a[href^="mailto:"]').first().isVisible(),
     true
@@ -119,7 +119,7 @@ const assert = require("node:assert/strict");
         javascriptDisabled: "pass",
         checks: [
           "no horizontal overflow",
-          "all four tabs",
+          "all five tabs",
           "keyboard arrow/Home/End",
           "FAQ disclosure",
           "local anchors",

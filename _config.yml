@@ -1,10 +1,14 @@
 # GitHub Pages serves only the static website and brand assets.
 # Keep development tooling and review evidence out of the published site.
+contact_email: support@slowly.health
+
 exclude:
+  - assets/brand
   - README.md
   - docs
   - scripts
   - drafts
+  - waitlist
   - node_modules
   - package.json
   - package-lock.json

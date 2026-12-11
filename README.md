@@ -1,18 +1,20 @@
-# Slowly landing page
+# Slowly Health landing page
 
-A responsive, static product page for Slowly. Plain HTML, CSS, and vanilla JavaScript; no production dependencies or build step.
+A responsive, static product page for Slowly Health. Plain HTML, CSS, and vanilla JavaScript; Jekyll renders the shared contact address and the invite fallback.
 
 ## Preview
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+jekyll serve --host 127.0.0.1 --port 4173
 ```
 
 Open `http://localhost:4173`. Deploy the repository root with the existing GitHub Pages configuration.
 
 ## Files
 
-- `index.html`: product narrative, four-panel app tour, morning check-in, onboarding explanation, FAQ, and beta contact.
+- `index.html`: product narrative, five-panel app tour, morning check-in, onboarding explanation, FAQ, and an email-link waitlist.
+- `support.html`: styled support page, served at `/support`.
+- `404.html`: generic missing page, with a browser fallback for codes at `/join/CODE`.
 - `styles.css`: app-derived Nocturne colors, self-hosted Manrope and Space Grotesk, responsive layout, and reduced-motion styles.
 - `script.js`: persistent system-aware theme selection, keyboard-accessible tabs, and one-time section reveals.
 - `assets/screens/`: authentic current app renders with built-in demo data, in both themes and two resolutions.
@@ -20,15 +22,19 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 - `assets/social-preview.png`: raster Open Graph card rendered from the website's visual language and an authentic app screen.
 - `docs/verification.md`: completed checks, scores, screenshots, and remaining deployment decisions.
 
-## Beta requests and deployment
+## Waitlist and deployment
 
-The old form submitted to the placeholder `https://formspree.io/f/your-id-here`. There was no working signup backend or analytics integration in this checkout. The waitlist implementation is paused; its draft is preserved locally and is not deployed. The page explicitly opens an email request to the existing `hi@slowly.app` contact. It never pretends an address has been subscribed or an invite sent. To introduce a hosted waitlist, configure a real endpoint and its success/error behavior first.
+The waitlist link opens the visitor’s email app. The website itself stores no email addresses. `contact_email` in `_config.yml` supplies the support and waitlist links.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
 Existing brand source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
 
-## Optional verification tools
+The fallback shows a code for `/join/ABC123` with JavaScript enabled. GitHub Pages still serves the response with HTTP 404. Missing, malformed and unrelated paths show the generic error page.
+
+## Verification
+
+Install Jekyll 3.10.0 and put it on `PATH` before running the public-page checks.
 
 These tools are for development only; serving the site does not need Node dependencies.
 
@@ -37,9 +43,13 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node --check script.js
 node scripts/verify.cjs
+python3 scripts/verify-public-pages.py
+python3 scripts/verify-public-pages.py --release
 ```
 
 The browser checks cover five widths, both themes, horizontal overflow, assets, anchors, keyboard tabs, FAQ controls, theme persistence, JavaScript errors, and a no-JavaScript fallback. Screenshots and results go to ignored `.qa/`. `PREVIEW_URL` and `QA_OUTPUT` override the defaults. `PLAYWRIGHT_MODULE` can point to an existing installed Playwright module instead of installing another copy.
+
+Set `AXE_PATH` to the absolute path to `axe-core/axe.min.js` to include accessibility scans of the home, support, invite and 404 pages.
 
 Regenerate the social image while the static server is running:
 

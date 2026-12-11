@@ -65,6 +65,7 @@ const routes = [
   ["fuel", "/fuel"],
   ["family", "/family"],
   ["progress", "/progress?day=8"],
+  ["calendar", "/progress?day=8"],
   ["checkin", "/checkin"],
   ["onboarding", "/onboarding-v3"],
   ["no-equipment", "/move/no-equipment"],
@@ -202,7 +203,7 @@ try {
       if (name === "progress") {
         await page
           .locator("article")
-          .filter({ has: page.getByText(/^fuel$/i, { exact: true }) })
+          .filter({ has: page.getByText(/^(fuel|savour)$/i, { exact: true }) })
           .first()
           .evaluate((node) => node.scrollIntoView({ block: "start" }));
       }
@@ -233,7 +234,9 @@ try {
         fixedBrowserTime: clock,
         scrollTarget:
           name === "progress"
-            ? "Fuel article, followed by Water and Rest charts"
+            ? "Savour article, followed by Sip and Settle charts"
+            : name === "calendar"
+            ? "Page top: History month calendar"
             : "Page top",
         mockSeed: { checkinDone: true, consentResponded: true },
         note: "Unmodified React app rendered in Chromium with built-in demo data; not native device evidence.",
