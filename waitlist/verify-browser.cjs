@@ -10,7 +10,7 @@ async function run() {
     const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
     page.setDefaultTimeout(3000);
     const requests = [];
-    let serverError = false;
+    let responseMode = "success";
     await page.route("**/*", (route) => {
       const request = route.request();
       const url = new URL(request.url());
@@ -20,6 +20,8 @@ async function run() {
       }
       assert.equal(request.method(), "POST");
       requests.push(Object.fromEntries(new URLSearchParams(request.postData())));
+      if (responseMode === "stall") return;
+      const serverError = responseMode === "server-error";
       return route.fulfill({
         status: serverError ? 500 : 200,
         headers: { "Access-Control-Allow-Origin": origin },
@@ -55,7 +57,7 @@ async function run() {
     assert.deepEqual(requests, [{ email: "fixture@example.com" }]);
     assert.equal(await input.inputValue(), "");
 
-    serverError = true;
+    responseMode = "server-error";
     await input.fill("fixture@example.com");
     await submit.click();
     await status.getByText(/try again/i).waitFor();
@@ -76,6 +78,27 @@ async function run() {
     await status.getByText(/on the list/i).waitFor();
     assert.equal(requests.length, 2, "Honeypot submits are never sent");
 
+    await form.locator('[name="website"]').evaluate((field) => { field.value = ""; });
+    responseMode = "stall";
+    await page.clock.install();
+    const requestStarted = page.waitForRequest((request) => request.method() === "POST");
+    await submit.click();
+    await requestStarted;
+    assert.equal(await form.getByRole("button", { name: "Joining…" }).isDisabled(), true);
+    await page.clock.fastForward(16000);
+    await status.getByText(/try again/i).waitFor();
+    assert.equal(await submit.isEnabled(), true, "Timeout restores the submit button");
+    assert.equal(await input.inputValue(), "fixture@example.com");
+
+    assert.equal(await page.locator("#waitlist-fallback").isVisible(), false);
+    assert.equal(await input.getAttribute("aria-describedby"), "waitlist-status waitlist-consent");
+    const faq = page.locator("details").filter({ hasText: "How can I try the app?" });
+    await faq.locator("summary").click();
+    assert.match(await faq.locator("p").innerText(), /send one email when Slowly Health launches/i);
+    await page.goto(origin + "/support");
+    assert.match(await page.getByText("How do I get the app?", { exact: true }).locator("..").innerText(),
+      /send one email when Slowly Health launches/i);
+
     const noJs = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
     await noJs.route("**/*", (route) =>
       new URL(route.request().url()).origin === origin && route.request().method() === "GET"
@@ -87,9 +110,11 @@ async function run() {
     await fallback.waitFor({ timeout: 3000 });
     assert.match(await fallback.getAttribute("href"), /^mailto:support@slowly\.health\?/);
     assert.equal(await noJs.locator("#waitlist-form").isVisible(), false);
-    assert.equal(await noJs.locator("#waitlist-consent").isVisible(), true);
+    const fallbackNotice = noJs.locator("#waitlist-consent");
+    assert.equal(await fallbackNotice.isVisible(), true);
+    assert.match(await fallbackNotice.innerText(), /email signups go to our inbox/i);
 
-    console.log("PASS: empty, invalid, success, server error, offline, honeypot, notice and JS-off fallback");
+    console.log("PASS: empty, invalid, success, server error, offline, honeypot, timeout, notice, launch wording and fallback in both JS modes");
   } finally {
     await browser.close();
   }

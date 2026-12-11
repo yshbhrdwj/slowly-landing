@@ -148,10 +148,13 @@
       button.disabled = true;
       button.textContent = "Joining…";
       show("", "");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15_000);
       try {
         const response = await fetch(form.dataset.endpoint, {
           method: "POST",
           body: new URLSearchParams({ email }),
+          signal: controller.signal,
         });
         if (!response.ok) throw new Error("Waitlist request failed");
         const result = await response.json();
@@ -171,6 +174,7 @@
           "error",
         );
       } finally {
+        clearTimeout(timeout);
         button.disabled = false;
         button.textContent = "Join the waitlist";
       }

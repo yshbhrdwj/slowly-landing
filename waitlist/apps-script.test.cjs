@@ -63,6 +63,14 @@ test("drops a honeypot submission and rejects invalid addresses without writing"
   assert.deepEqual(rows, []);
 });
 
+test("rejects email prefixes that could turn the Sheet cell into a formula", () => {
+  const { post, rows } = load();
+  for (const email of ["=1+1@example.com", "+1@example.com", "-2@example.com"]) {
+    assert.deepEqual(post({ email }), { ok: false, error: "invalid_email" }, email);
+  }
+  assert.deepEqual(rows, []);
+});
+
 test("keeps the signup rate cap", () => {
   const { post, rows } = load();
   for (let index = 0; index < 30; index++) {
