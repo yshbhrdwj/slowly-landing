@@ -41,7 +41,10 @@ async function run() {
     assert.match(noticeText, /one launch message/i);
     assert.match(noticeText, /Google Sheet owned by Slowly Health/i);
     assert.match(noticeText, /remov/i);
-    assert.equal(await notice.getByRole("link").getAttribute("href"), "mailto:support@slowly.health");
+    assert.equal(
+      await notice.getByRole("link", { name: "support@slowly.health", exact: true }).getAttribute("href"),
+      "mailto:support@slowly.health",
+    );
 
     for (const value of ["", "invalid"]) {
       await input.fill(value);

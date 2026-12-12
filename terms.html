@@ -1,0 +1,93 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <title>Terms of use | Slowly Health</title>
+    <meta name="description" content="The terms for using the Slowly Health app and its iPhone beta." />
+    <link rel="canonical" href="https://slowly.health/terms" />
+    <link rel="icon" type="image/svg+xml" href="/assets/slowly-mark.svg" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script>
+      try {
+        const saved = localStorage.getItem("slowly-landing.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Slowly Health, home"
+        ><img src="/assets/slowly-mark.svg" alt="" width="38" height="38" /><span
+          >slowly<span class="brand-health"> health</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+          Light mode
+        </button>
+        <a class="button-quiet" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+    <main id="content" class="legal wrap">
+      <div class="note draft" id="draft-banner" role="note"><strong>Draft. Not legal advice and not ready to publish.</strong> A lawyer must review this page. Fill in or remove every highlighted item, then delete this box.</div>
+      <h1>Terms of use</h1>
+      <p class="meta">Effective: <span class="todo">[OWNER: EFFECTIVE DATE]</span></p>
+      <p>These terms are between you and <span class="todo">[LAWYER: YOUR LEGAL NAME]</span>, <span class="todo">[LAWYER: YOUR POSTAL ADDRESS]</span>. By creating an account you agree to them.</p>
+
+      <h2>What Slowly Health is</h2>
+      <p>A family wellness app for movement, food, water and rest: Stride, Savour, Sip and Settle. <strong>It is informational, not medical advice, diagnosis or treatment.</strong> Workouts and meal plans can be made by AI and may be wrong for you. Calorie and nutrition numbers are estimates. Check with a doctor before starting if you have a condition, are pregnant, or are unsure, and stop if something hurts.</p>
+
+      <h2>The beta</h2>
+      <p>Slowly Health is in beta on iPhone through Apple's TestFlight. It is free during the beta and has no in-app purchases. Features may change, break or be removed, and the beta may end. If we ever add paid plans, we will update these terms and tell you in the app first.</p>
+      <p>For apps installed through Apple, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard licence agreement</a> and TestFlight's terms also apply. <span class="todo">[LAWYER: confirm you can rely on Apple's standard EULA, or supply a custom one that meets Apple's minimum terms.]</span></p>
+
+      <h2>Your account</h2>
+      <p>You must be 18 or over to create an account. Keep your password safe. Enter only information you are allowed to share, including for people you add. <span class="todo">[LAWYER: confirm the minimum age, and who may add or accept these terms for a child's or teen's profile.]</span></p>
+
+      <h2>Fair use</h2>
+      <p>Don't misuse the service, try to reach other people's data, or post abusive content. We can remove content or close an account that breaks these rules. Report a problem at <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+
+      <h2>Your content and AI</h2>
+      <p>What you enter stays yours. You let us use it to run the service, as the <a href="/privacy">privacy policy</a> describes. AI features run only if you agree; see that policy.</p>
+
+      <h2>Availability and liability</h2>
+      <p><span class="todo">[LAWYER: warranty disclaimer, limitation of liability, governing law, disputes, and consumer rights for each launch country. Nothing has been drafted here on purpose.]</span></p>
+
+      <h2>Ending</h2>
+      <p>You can stop at any time by deleting your account. We may change these terms and will tell you in the app if a change is significant.</p>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="/" aria-label="Slowly Health, home"
+          ><img src="/assets/slowly-mark.svg" alt="" width="34" height="34" /><span
+            >slowly<span class="brand-health"> health</span></span
+          ></a
+        >
+        <p>Informational, not medical advice.</p>
+        <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+      </div>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a
+        ><a href="/support">Support</a
+        ><a href="/delete-account">Delete your account</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 {{ site.legal_name }}</span><span>Health, at human speed.</span
+        ><a href="#content">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

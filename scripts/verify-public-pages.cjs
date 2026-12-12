@@ -3,6 +3,120 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const origin = process.argv[2];
 const contact = "support@slowly.health";
+const consentUrl = "/privacy#waitlist";
+
+async function verifyAppDisclosures(page) {
+  await page.goto(origin + "/privacy");
+  const family = await page.getByRole("heading", { name: "What your family can see" })
+    .locator("+ p").innerText();
+  const privacy = page.locator("main");
+  const policy = await privacy.innerText();
+  const ownerNotes = await privacy.locator(".todo").allTextContents();
+  const waitlistDestination = await privacy.locator("#waitlist + p + p").innerText();
+
+  await page.goto(origin + "/support");
+  const passwordHelp = await page.getByText("I forgot my password.", { exact: true })
+    .locator("..").innerText();
+
+  await page.goto(origin + "/delete-account");
+  const deleted = await page.getByRole("heading", { name: "What is deleted" })
+    .locator("+ p").innerText();
+  const kept = await page.getByRole("heading", { name: "What is kept" })
+    .locator("+ ul").innerText();
+  const deletionNotes = await page.locator("main .todo").allTextContents();
+
+  assert.deepEqual({
+    sharingRequiresOptIn: /every switch starts off/i.test(family) &&
+      /switch on and tap Share/i.test(family) && !/start ticked/i.test(family),
+    rosterDetailsVisibleWithSharingOff:
+      /name, age group, household role and whether you eat at home, even when all sharing switches are off/i.test(family) &&
+      !/see only the details you switch on/i.test(family),
+    sleepHoursStayPrivate: /own login.*family members never see your sleep hours/i.test(family),
+    householdAccessForProfilesWithoutLogin:
+      /any adult in the same home can view a profile without its own login/i.test(family),
+    sleepLogsRequireAnAccount:
+      /sleep logs are saved only for members with their own login/i.test(family) &&
+      !/can see sleep logs for a profile they manage/i.test(family),
+    sentryStatusIsDraftOnly: ownerNotes.some((note) =>
+      /^\[OWNER:.*Sentry.*disabled.*server and iOS.*shipped binary.*unchecked.*\]$/i.test(note)) &&
+      (policy.match(/\bSentry\b/gi) || []).length === 1,
+    passwordResetStatusIsDisclosed: ownerNotes.some((note) =>
+      /^\[OWNER:.*no app email provider or SMTP.*production.*password.reset.*unavailable.*\]$/i.test(note)) &&
+      /password reset by email is currently unavailable/i.test(passwordHelp),
+    atlasRegionIsOpen: ownerNotes.some((note) => /^\[OWNER:.*MongoDB Atlas region.*unconfirmed.*\]$/i.test(note)),
+    inboxReceiptIsOpen: ownerNotes.some((note) => /^\[OWNER:.*support inbox receipt.*DNS change.*unconfirmed.*\]$/i.test(note)),
+    fallbackOpensEmailWithoutDeliveryPromise: /email signup link opens your email app/i.test(waitlistDestination) &&
+      !/goes to our inbox|reaches? (?:our|the) inbox/i.test(policy),
+    auditAndPurchaseRecordsAreDisclosed: /IP address/.test(kept) &&
+      /device details/.test(kept) && /account ID/.test(kept) &&
+      /purchase.*refunds and tax/i.test(kept) && /billing account token and household link/i.test(kept),
+    familyAndCommunityCheersAreDeleted: /cheers you gave on family and community wins/i.test(deleted) &&
+      !/cheers.*family updates can remain/i.test(await page.locator("main").innerText()),
+  }, {
+    sharingRequiresOptIn: true,
+    rosterDetailsVisibleWithSharingOff: true,
+    sleepHoursStayPrivate: true,
+    householdAccessForProfilesWithoutLogin: true,
+    sleepLogsRequireAnAccount: true,
+    sentryStatusIsDraftOnly: true,
+    passwordResetStatusIsDisclosed: true,
+    atlasRegionIsOpen: true,
+    inboxReceiptIsOpen: true,
+    fallbackOpensEmailWithoutDeliveryPromise: true,
+    auditAndPurchaseRecordsAreDisclosed: true,
+    familyAndCommunityCheersAreDeleted: true,
+  });
+
+  const backups = /^\[OWNER REVIEW: proposed up to 30 days for backups.*recovery.*Confirm the Atlas backup setting before publishing\./i;
+  const proposedPeriods = [
+    ["email deletion", deletionNotes, /^\[OWNER REVIEW: proposed .*within 30 days.*verify your identity/i],
+    ["server logs", ownerNotes, /^\[OWNER REVIEW: proposed 30 days for server logs.*Cloud Logging _Default/i],
+    ["error reports", ownerNotes, /^\[OWNER REVIEW: proposed 30 days if error reporting is enabled.*match.*server log.*disabled.*production/i],
+    ["privacy backups", ownerNotes, backups],
+    ["deletion backups", deletionNotes, backups],
+  ];
+  const missing = proposedPeriods
+    .filter(([, notes, pattern]) => !notes.some((note) => pattern.test(note)))
+    .map(([label]) => label);
+  assert.deepEqual(missing, [], "Missing highlighted owner-review periods");
+  const inApp = page.getByRole("note").filter({ hasText: "In the app:" });
+  assert.match(await inApp.innerText(), /sends your deletion request immediately/i);
+}
+
+async function verifyLegalPages(page) {
+  const legalPages = [
+    ["/privacy", "Privacy", "Privacy policy"],
+    ["/terms", "Terms", "Terms of use"],
+    ["/delete-account", "Delete your account", "Delete your account"],
+  ];
+  for (const [path, , heading] of legalPages) {
+    assert.equal((await page.goto(origin + path)).status(), 200, path);
+    assert.equal(await page.getByRole("heading", { name: heading, level: 1 }).isVisible(), true, path);
+    assert.equal(await page.locator("#draft-banner").isVisible(), true, path);
+  }
+
+  await page.goto(origin + consentUrl);
+  const waitlist = page.locator("#waitlist");
+  assert.equal(await waitlist.isVisible(), true);
+  assert.match(await waitlist.locator("+ p").innerText(), /only your email address for one launch message/i);
+  assert.match(
+    await waitlist.locator("+ p + p").innerText(),
+    /Google Apps Script.*Google Sheet/i,
+  );
+
+  for (const path of ["/", "/support", "/404.html", ...legalPages.map(([route]) => route)]) {
+    await page.goto(origin + path);
+    const footer = page.getByRole("navigation", { name: "Legal and support" });
+    for (const [href, name] of legalPages) {
+      assert.equal(await footer.getByRole("link", { name, exact: true }).getAttribute("href", { timeout: 2000 }), href);
+    }
+  }
+
+  await verifyAppDisclosures(page);
+  await page.goto(origin);
+  const consent = page.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
+  assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
+}
 
 async function verifyPages(browser) {
   const page = await browser.newPage();
@@ -47,6 +161,7 @@ async function verifyPages(browser) {
 
     await page.goto(origin + "/join/ABC123");
     assert.equal(await page.locator('link[href="/styles.css"]').evaluate((link) => !!link.sheet), true);
+    await verifyLegalPages(page);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -64,6 +179,9 @@ async function verifyPages(browser) {
     assert.equal(await waitlist.isVisible(), true);
     assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
+    const consent = noJs.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
+    assert.equal(await consent.isVisible(), true);
+    assert.equal(await consent.getAttribute("href"), consentUrl);
   } finally {
     await noJs.close();
   }
