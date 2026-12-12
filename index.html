@@ -781,17 +781,22 @@
             /></label>
           </div>
           <p class="waitlist-status" id="waitlist-status" role="status"></p>
+          <p class="waitlist-consent" id="waitlist-consent">
+            We keep only your email address, for one launch message.
+            It goes into a Google Sheet owned by Slowly Health.
+            To be removed, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
+          </p>
         </form>
         <div id="waitlist-fallback">
           <a class="button" href="mailto:{{ site.contact_email }}?subject=Slowly%20waitlist">
             Join the waitlist by email <span aria-hidden="true">↗</span>
           </a>
+          <p class="waitlist-consent">
+            We keep only your email address for one launch message.
+            Email signups go to our inbox.
+            To be removed, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
+          </p>
         </div>
-        <p class="waitlist-consent" id="waitlist-consent">
-          We keep only your email address for one launch message.
-          Form signups go to a Google Sheet owned by Slowly Health. Email signups
-          go to our inbox. To be removed, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
-        </p>
         <p class="beta-contact">
           Questions? Write to
           <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
