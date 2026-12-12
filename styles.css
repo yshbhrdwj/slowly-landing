@@ -1813,6 +1813,89 @@ h2 {
 .button-quiet:hover {
   border-color: var(--text);
 }
+.waitlist-form {
+  max-width: 520px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+.waitlist-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.waitlist-row {
+  display: flex;
+  gap: 10px;
+}
+.waitlist-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--subtle);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.waitlist-row input::placeholder {
+  color: var(--subtle);
+}
+.waitlist-row input:focus-visible {
+  outline-offset: 2px;
+}
+.waitlist-row input[aria-invalid="true"] {
+  border-color: var(--text);
+  border-width: 2px;
+}
+.beta-section .waitlist-row .button {
+  margin-top: 0;
+}
+.waitlist-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.beta-section .waitlist-consent {
+  max-width: 520px;
+  margin: 12px auto 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.waitlist-consent a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.beta-section .waitlist-status {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 12px;
+}
+.beta-section .waitlist-status:empty {
+  margin: 0;
+}
+/* No red in Nocturne: the state is carried by an icon and words, never colour alone. */
+.waitlist-status[data-kind="success"]::before {
+  content: "✓ ";
+  color: var(--accent-text);
+}
+.waitlist-status[data-kind="error"]::before {
+  content: "! ";
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .waitlist-row {
+    flex-direction: column;
+  }
+  .beta-section .waitlist-row .button {
+    width: 100%;
+  }
+}
 .legal a {
   color: var(--accent-text);
   text-decoration: underline;

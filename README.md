@@ -12,7 +12,7 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 ## Files
 
-- `index.html`: product narrative, five-panel app tour, morning check-in, onboarding explanation, FAQ, and an email-link waitlist.
+- `index.html`: product narrative, five-panel app tour, morning check-in, onboarding explanation, FAQ, and the email waitlist.
 - `support.html`: styled support page, served at `/support`.
 - `404.html`: generic missing page, with a browser fallback for codes at `/join/CODE`.
 - `styles.css`: app-derived Nocturne colors, self-hosted Manrope and Space Grotesk, responsive layout, and reduced-motion styles.
@@ -24,7 +24,7 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 ## Waitlist and deployment
 
-The waitlist link opens the visitor’s email app. The website itself stores no email addresses. `contact_email` in `_config.yml` supplies the support and waitlist links.
+The homepage waitlist sends email addresses to Google Apps Script. See [waitlist setup and tests](waitlist/README.md) for the Sheet configuration and the deployment check. Without JavaScript, the waitlist link opens the visitor’s email app. `contact_email` in `_config.yml` supplies the support and fallback links.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
