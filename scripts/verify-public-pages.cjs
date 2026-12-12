@@ -3,6 +3,41 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const origin = process.argv[2];
 const contact = "support@slowly.health";
+const consentUrl = "/privacy#waitlist";
+
+async function verifyLegalPages(page) {
+  const legalPages = [
+    ["/privacy", "Privacy", "Privacy policy"],
+    ["/terms", "Terms", "Terms of use"],
+    ["/delete-account", "Delete your account", "Delete your account"],
+  ];
+  for (const [path, , heading] of legalPages) {
+    assert.equal((await page.goto(origin + path)).status(), 200, path);
+    assert.equal(await page.getByRole("heading", { name: heading, level: 1 }).isVisible(), true, path);
+    assert.equal(await page.locator("#draft-banner").isVisible(), true, path);
+  }
+
+  await page.goto(origin + consentUrl);
+  const waitlist = page.locator("#waitlist");
+  assert.equal(await waitlist.isVisible(), true);
+  assert.match(await waitlist.locator("+ p").innerText(), /only your email address for one launch message/i);
+  assert.match(
+    await waitlist.locator("+ p + p").innerText(),
+    /Google Apps Script.*Google Sheet.*email signup link.*inbox/i,
+  );
+
+  for (const path of ["/", "/support", "/404.html", ...legalPages.map(([route]) => route)]) {
+    await page.goto(origin + path);
+    const footer = page.getByRole("navigation", { name: "Legal and support" });
+    for (const [href, name] of legalPages) {
+      assert.equal(await footer.getByRole("link", { name, exact: true }).getAttribute("href", { timeout: 2000 }), href);
+    }
+  }
+
+  await page.goto(origin);
+  const consent = page.locator("#waitlist-consent").getByRole("link", { name: "Privacy policy" });
+  assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
+}
 
 async function verifyPages(browser) {
   const page = await browser.newPage();
@@ -17,18 +52,17 @@ async function verifyPages(browser) {
   try {
     assert.equal((await page.goto(origin)).status(), 200);
     assert.equal(await page.locator('[role="tab"]').count(), 5);
+    const socialImage = new URL(await page.locator('meta[property="og:image"]').getAttribute("content"));
+    const imageResponse = await page.request.get(origin + socialImage.pathname);
+    assert.equal(imageResponse.status(), 200);
+    assert.match(imageResponse.headers()["content-type"], /^image\/png\b/);
     await page.getByText("Who is Slowly Health for?").click();
     assert.equal(await page.getByText(
       "Accounts are for adults 18+. Adults can add profiles for children they look after.",
     ).isVisible(), true);
-    const isLegalDraft = await page.locator("#waitlist-form").count() === 1;
-    if (!isLegalDraft) {
-      const waitlist = page.locator('#waitlist a.button');
-      assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
-    }
-
     assert.equal((await page.goto(origin + "/support")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Support", level: 1 }).count(), 1);
+    assert.doesNotMatch(await page.locator("main").innerText(), /\b(?:free|no in-app purchases)\b/i);
     assert.equal(await page.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
     assert.equal((await page.goto(origin + "/404.html")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Page not found" }).isVisible(), true);
@@ -48,6 +82,7 @@ async function verifyPages(browser) {
 
     await page.goto(origin + "/join/ABC123");
     assert.equal(await page.locator('link[href="/styles.css"]').evaluate((link) => !!link.sheet), true);
+    await verifyLegalPages(page);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -57,8 +92,17 @@ async function verifyPages(browser) {
   try {
     assert.equal((await noJs.goto(origin + "/join/ABC123")).status(), 404);
     assert.equal(await noJs.getByRole("heading", { name: "Page not found" }).isVisible(), true);
+    const inviteHelp = noJs.getByRole("link", { name: "get help with your invite" });
+    assert.equal(await inviteHelp.isVisible(), true);
+    assert.equal(await inviteHelp.getAttribute("href"), "/support");
     await noJs.goto(origin);
+    const waitlist = noJs.locator("#waitlist a.button");
+    assert.equal(await waitlist.isVisible(), true);
+    assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
+    const consent = noJs.locator("#waitlist-consent").getByRole("link", { name: "Privacy policy" });
+    assert.equal(await consent.isVisible(), true);
+    assert.equal(await consent.getAttribute("href"), consentUrl);
   } finally {
     await noJs.close();
   }

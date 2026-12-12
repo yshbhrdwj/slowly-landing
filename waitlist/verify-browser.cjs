@@ -1,76 +1,129 @@
 const assert = require("node:assert/strict");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
-const origin = process.argv[2];
-const policyPages = new Map([
-  ["/privacy", 12],
-  ["/terms", 6],
-  ["/delete-account", 2],
-]);
+const origin = new URL(process.argv[2]).origin;
+assert.equal(new URL(origin).hostname, "127.0.0.1", "Use a local Jekyll preview");
 
-(async () => {
+async function run() {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ reducedMotion: "reduce" });
+    const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+    page.setDefaultTimeout(3000);
     const requests = [];
-    let result = "success";
+    let responseMode = "success";
     await page.route("**/*", (route) => {
-      const url = new URL(route.request().url());
-      if (url.origin === origin) return route.continue();
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin === origin && request.method() === "GET") return route.continue();
       if (url.origin !== "https://script.google.com" || !url.pathname.startsWith("/macros/s/")) {
         return route.abort();
       }
-      assert.equal(route.request().method(), "POST");
-      requests.push(new URLSearchParams(route.request().postData()));
-      if (result === "offline") return route.abort();
+      assert.equal(request.method(), "POST");
+      requests.push(Object.fromEntries(new URLSearchParams(request.postData())));
+      if (responseMode === "stall") return;
+      const serverError = responseMode === "server-error";
       return route.fulfill({
-        status: result === "success" ? 200 : 500,
+        status: serverError ? 500 : 200,
         headers: { "Access-Control-Allow-Origin": origin },
-        json: result === "success" ? { ok: true } : { ok: false, error: "server_error" },
+        json: serverError ? { ok: false, error: "server_error" } : { ok: true },
       });
     });
-
-    for (const [path, blanks] of policyPages) {
-      assert.equal((await page.goto(origin + path)).status(), 200, path);
-      assert.equal(await page.locator("main .todo").count(), blanks, path);
-    }
     await page.goto(origin);
-    for (const path of policyPages.keys()) {
-      assert.equal(await page.locator(`footer a[href="${path}"]`).count(), 1, path);
-    }
-    assert.equal(await page.locator('#waitlist-consent a[href="/privacy#waitlist"]').count(), 1);
-    const email = page.locator("#waitlist-email");
-    const status = page.locator("#waitlist-status");
-    const submit = page.locator('#waitlist-form [type="submit"]');
+    const form = page.locator("#waitlist-form");
+    assert.equal(await form.count(), 1, "Homepage should have the waitlist form");
+    const input = form.getByRole("textbox", { name: "Email address" });
+    const submit = form.getByRole("button", { name: "Join the waitlist" });
+    const status = form.getByRole("status");
+    const notice = page.locator("#waitlist-consent");
+    await notice.waitFor();
+    const noticeText = await notice.innerText();
+    assert.match(noticeText, /only your email/i);
+    assert.match(noticeText, /one launch message/i);
+    assert.match(noticeText, /Google Sheet owned by Slowly Health/i);
+    assert.match(noticeText, /remov/i);
+    assert.equal(
+      await notice.getByRole("link", { name: "support@slowly.health", exact: true }).getAttribute("href"),
+      "mailto:support@slowly.health",
+    );
 
-    await submit.click();
-    await status.getByText("Please check your email address", { exact: false }).waitFor();
-    await email.fill("invalid");
-    await submit.click();
-    assert.equal(await email.getAttribute("aria-invalid"), "true");
-    assert.equal(requests.length, 0);
-
-    await page.waitForFunction(() => performance.now() >= 1700);
-    await email.fill("fixture@example.com");
-    await submit.click();
-    await status.getByText("You’re on the list", { exact: false }).waitFor();
-    assert.equal(requests.length, 1);
-    assert.equal(requests[0].get("email"), "fixture@example.com");
-    assert.equal(requests[0].get("consent"), "waitlist-v1");
-
-    for (const failure of ["server", "offline"]) {
-      result = failure;
-      await email.fill("fixture@example.com");
+    for (const value of ["", "invalid"]) {
+      await input.fill(value);
       await submit.click();
-      await status.getByText("That didn’t go through", { exact: false }).waitFor();
-      assert.match(await status.innerText(), /support@slowly\.health/);
+      await status.getByText(/check your email address/i).waitFor();
+      assert.equal(await input.getAttribute("aria-invalid"), "true");
+      assert.equal(requests.length, 0);
     }
-    assert.equal(requests.length, 3);
-    console.log("PASS: three legal pages, 20 legal blanks, footer links, and five mocked waitlist scenarios");
+
+    await input.fill("fixture@example.com");
+    await submit.click();
+    await status.getByText(/on the list/i).waitFor();
+    assert.deepEqual(requests, [{ email: "fixture@example.com" }]);
+    assert.equal(await input.inputValue(), "");
+
+    responseMode = "server-error";
+    await input.fill("fixture@example.com");
+    await submit.click();
+    await status.getByText(/try again/i).waitFor();
+    assert.equal(requests.length, 2);
+    assert.equal(await input.inputValue(), "fixture@example.com");
+    assert.equal(await submit.isEnabled(), true);
+
+    await page.context().setOffline(true);
+    await submit.click();
+    await status.getByText(/offline/i).waitFor();
+    assert.equal(requests.length, 2);
+    assert.equal(await input.inputValue(), "fixture@example.com");
+    assert.equal(await submit.isEnabled(), true);
+    await page.context().setOffline(false);
+
+    await form.locator('[name="website"]').evaluate((field) => { field.value = "bot"; });
+    await submit.click();
+    await status.getByText(/on the list/i).waitFor();
+    assert.equal(requests.length, 2, "Honeypot submits are never sent");
+
+    await form.locator('[name="website"]').evaluate((field) => { field.value = ""; });
+    responseMode = "stall";
+    await page.clock.install();
+    const requestStarted = page.waitForRequest((request) => request.method() === "POST");
+    await submit.click();
+    await requestStarted;
+    assert.equal(await form.getByRole("button", { name: "Joining…" }).isDisabled(), true);
+    await page.clock.fastForward(16000);
+    await status.getByText(/try again/i).waitFor();
+    assert.equal(await submit.isEnabled(), true, "Timeout restores the submit button");
+    assert.equal(await input.inputValue(), "fixture@example.com");
+
+    assert.equal(await page.locator("#waitlist-fallback").isVisible(), false);
+    assert.equal(await input.getAttribute("aria-describedby"), "waitlist-status waitlist-consent");
+    const faq = page.locator("details").filter({ hasText: "How can I try the app?" });
+    await faq.locator("summary").click();
+    assert.match(await faq.locator("p").innerText(), /send one email when Slowly Health launches/i);
+    await page.goto(origin + "/support");
+    assert.match(await page.getByText("How do I get the app?", { exact: true }).locator("..").innerText(),
+      /send one email when Slowly Health launches/i);
+
+    const noJs = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
+    await noJs.route("**/*", (route) =>
+      new URL(route.request().url()).origin === origin && route.request().method() === "GET"
+        ? route.continue()
+        : route.abort()
+    );
+    await noJs.goto(origin);
+    const fallback = noJs.getByRole("link", { name: /join the waitlist by email/i });
+    await fallback.waitFor({ timeout: 3000 });
+    assert.match(await fallback.getAttribute("href"), /^mailto:support@slowly\.health\?/);
+    assert.equal(await noJs.locator("#waitlist-form").isVisible(), false);
+    const fallbackNotice = noJs.locator("#waitlist-consent");
+    assert.equal(await fallbackNotice.isVisible(), true);
+    assert.match(await fallbackNotice.innerText(), /email signups go to our inbox/i);
+
+    console.log("PASS: empty, invalid, success, server error, offline, honeypot, timeout, notice, launch wording and fallback in both JS modes");
   } finally {
     await browser.close();
   }
-})().catch((error) => {
+}
+
+run().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });

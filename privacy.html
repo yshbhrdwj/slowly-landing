@@ -49,16 +49,10 @@
       <p>Slowly Health gives general wellness guidance. It is informational, not medical advice, and it is not a medical device. Check with a doctor before making medical decisions.</p>
 
       <h2 id="waitlist">The waitlist on this website</h2>
-      <p>If you join the waitlist on slowly.health, we keep:</p>
-      <ul>
-        <li>your email address,</li>
-        <li>the date and time you joined, and</li>
-        <li>which version of the sign-up wording you saw.</li>
-      </ul>
-      <p><strong>Why:</strong> to invite you to the iPhone beta and to tell you when Slowly Health launches. We don't use it for anything else, we don't add you to other lists, and we don't sell or share it.</p>
-      <p><strong>Where:</strong> in a Google Sheet in our Google account, so Google stores it for us.</p>
+      <p>If you join the waitlist on slowly.health, we keep only your email address for one launch message.</p>
+      <p><strong>Where:</strong> The form sends your address through Google Apps Script to a Google Sheet owned by Slowly Health. If you use the email signup link, your email goes to our inbox.</p>
       <p><strong>How long:</strong> until you ask us to remove it, or until we close the waitlist, whichever comes first.</p>
-      <p><strong>To be removed:</strong> email <a href="mailto:{{ site.contact_email }}?subject=Remove%20me%20from%20the%20waitlist">{{ site.contact_email }}</a> from that address with the subject "Remove me from the waitlist", or reply to any waitlist email. We delete it from the list.</p>
+      <p><strong>To be removed:</strong> email <a href="mailto:{{ site.contact_email }}?subject=Remove%20me%20from%20the%20waitlist">{{ site.contact_email }}</a> from the address you joined with and use the subject "Remove me from the waitlist". We delete it from the list.</p>
 
       <h2>This website</h2>
       <p>This website is hosted by GitHub Pages. GitHub receives your IP address to deliver the pages and keep them secure. The site sets no cookies and has no analytics or ad trackers. Your light or dark theme choice is saved only in your own browser.</p>
@@ -98,7 +92,7 @@
         <tr><td>Our email provider</td><td>Your email address, to send password reset codes. <span class="todo">[OWNER: name the email provider.]</span></td></tr>
         <tr><td>MSG91</td><td>An Indian phone number and a one-time code, only if you choose to verify a phone number</td></tr>
         <tr><td>Sentry</td><td>Server error details without request bodies. <span class="todo">[OWNER: confirm whether Sentry is on, and its region; remove this row if it is off.]</span></td></tr>
-        <tr><td>Google (Sheets)</td><td>Waitlist emails from this website, as described above</td></tr>
+        <tr><td>Google (Apps Script and Sheets)</td><td>Waitlist email addresses submitted through the website form</td></tr>
         <tr><td>GitHub Pages</td><td>Visitors' IP addresses, to serve this website</td></tr>
       </table>
       <p>We may disclose data if the law requires it. <span class="todo">[LAWYER: confirm that each provider gives equal protection (Apple guideline 5.1.1(i)), and add cross-border transfer wording for each country you launch in.]</span></p>

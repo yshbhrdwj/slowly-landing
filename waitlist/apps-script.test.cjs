@@ -1,47 +1,81 @@
-// Runs apps-script.gs against in-memory fakes of the Apps Script services.
-// node waitlist/apps-script.test.cjs
-const assert = require("node:assert");
+const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const test = require("node:test");
 const vm = require("node:vm");
 
-function load() {
+function load(sheetId = "fixture-sheet") {
   const rows = [];
   const cache = new Map();
   const sheet = {
     getLastRow: () => rows.length,
-    appendRow: (r) => rows.push(r),
-    getRange: (r, c, n) => ({ getValues: () => rows.slice(r - 1, r - 1 + n).map((x) => [x[c - 1]]) }),
+    appendRow: (row) => rows.push(Array.from(row)),
+    getRange: (row, column, count) => ({
+      getValues: () => rows.slice(row - 1, row - 1 + count).map((cells) => [cells[column - 1]]),
+    }),
   };
-  const ctx = {
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }) },
-    CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k), put: (k, v) => cache.set(k, v) }) },
+  const context = vm.createContext({
+    PropertiesService: {
+      getScriptProperties: () => ({
+        getProperty: (name) => name === "WAITLIST_SHEET_ID" ? sheetId : null,
+      }),
+    },
+    SpreadsheetApp: {
+      openById: (id) => {
+        assert.equal(id, "fixture-sheet");
+        return { getSheetByName: () => sheet, insertSheet: () => sheet };
+      },
+      getActiveSpreadsheet: () => { throw new Error("No active spreadsheet in a web app"); },
+    },
+    CacheService: {
+      getScriptCache: () => ({ get: (key) => cache.get(key), put: (key, value) => cache.set(key, value) }),
+    },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: {
       MimeType: { JSON: "json" },
-      createTextOutput: (t) => ({ setMimeType: () => JSON.parse(t) }),
+      createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }),
     },
-    Date,
-    Math,
-  };
-  vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, "apps-script.gs"), "utf8"), ctx);
-  return { post: (parameter) => ctx.doPost({ parameter }), rows };
+  });
+  const source = process.env.WAITLIST_SCRIPT || path.join(__dirname, "apps-script.gs");
+  vm.runInContext(fs.readFileSync(source, "utf8"), context);
+  return { post: (parameter) => context.doPost({ parameter }), rows };
 }
 
-const t = load();
-assert.deepStrictEqual(t.post({ email: " Asha@Example.in ", consent: "waitlist-v1", source: "landing" }), { ok: true });
-assert.deepEqual([...t.rows[0]], ["email", "joined_at", "consent", "source"]);
-assert.strictEqual(t.rows[1][0], "asha@example.in");
-assert.deepStrictEqual(t.post({ email: "asha@example.in" }), { ok: true }, "repeat looks the same");
-assert.strictEqual(t.rows.length, 2, "repeat not stored twice");
-assert.deepStrictEqual(t.post({ email: "bot@example.com", website: "x" }), { ok: true });
-assert.strictEqual(t.rows.length, 2, "honeypot not stored");
-for (const bad of ["", "nope", "a@b", "=HYPERLINK(1)@x.com", "a b@x.com", "a@x.c", "x".repeat(250) + "@x.com"])
-  assert.deepStrictEqual(t.post({ email: bad }), { ok: false, error: "invalid_email" }, bad);
+test("opens the configured sheet and stores the normalized email only, once", () => {
+  const { post, rows } = load();
+  assert.deepEqual(post({ email: " Asha@Example.in ", consent: "old", source: "old" }), { ok: true });
+  assert.deepEqual(post({ email: "asha@example.in" }), { ok: true });
+  assert.deepEqual(rows, [["email"], ["asha@example.in"]]);
+});
 
-const flood = load();
-let last;
-for (let i = 0; i < 31; i++) last = flood.post({ email: `p${i}@example.com` });
-assert.deepStrictEqual(last, { ok: false, error: "busy" });
-console.log("waitlist apps-script: all checks passed");
+test("fails closed if the sheet ID has not been configured", () => {
+  const { post, rows } = load("");
+  assert.deepEqual(post({ email: "asha@example.in" }), { ok: false, error: "not_configured" });
+  assert.deepEqual(rows, []);
+});
+
+test("drops a honeypot submission and rejects invalid addresses without writing", () => {
+  const { post, rows } = load();
+  assert.deepEqual(post({ email: "bot@example.com", website: "bot" }), { ok: true });
+  for (const email of ["", "nope", "a@b", "=HYPERLINK(1)@x.com", "a b@x.com", "a@x.c", "x".repeat(250) + "@x.com"]) {
+    assert.deepEqual(post({ email }), { ok: false, error: "invalid_email" }, email);
+  }
+  assert.deepEqual(rows, []);
+});
+
+test("rejects email prefixes that could turn the Sheet cell into a formula", () => {
+  const { post, rows } = load();
+  for (const email of ["=1+1@example.com", "+1@example.com", "-2@example.com"]) {
+    assert.deepEqual(post({ email }), { ok: false, error: "invalid_email" }, email);
+  }
+  assert.deepEqual(rows, []);
+});
+
+test("keeps the signup rate cap", () => {
+  const { post, rows } = load();
+  for (let index = 0; index < 30; index++) {
+    assert.deepEqual(post({ email: "fixture@example.com" }), { ok: true });
+  }
+  assert.deepEqual(post({ email: "later@example.com" }), { ok: false, error: "busy" });
+  assert.deepEqual(rows, [["email"], ["fixture@example.com"]]);
+});

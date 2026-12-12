@@ -12,7 +12,7 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 ## Files
 
-- `index.html`: product narrative, five-panel app tour, morning check-in, onboarding explanation, FAQ, and an email-link waitlist.
+- `index.html`: product narrative, five-panel app tour, morning check-in, onboarding explanation, FAQ, and the email waitlist.
 - `support.html`: styled support page, served at `/support`.
 - `404.html`: generic missing page, with a browser fallback for codes at `/join/CODE`.
 - `styles.css`: app-derived Nocturne colors, self-hosted Manrope and Space Grotesk, responsive layout, and reduced-motion styles.
@@ -24,9 +24,9 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 ## Waitlist and deployment
 
-The draft waitlist stores email addresses through the Google Apps Script documented in `waitlist/README.md`. The form points to the waitlist section of the draft privacy policy for consent information. `contact_email` in `_config.yml` supplies site-wide contact links.
+The homepage waitlist sends email addresses to Google Apps Script. See [waitlist setup and tests](waitlist/README.md) for the Sheet configuration and the deployment check. Without JavaScript, the waitlist link opens the visitor’s email app. `contact_email` in `_config.yml` supplies the support and fallback links.
 
-Privacy, terms and account deletion have 20 open text blanks in these drafts. The legal copyright holder is also pending. Complete the review and resolve all placeholders before publishing. Run `node --test waitlist/apps-script.test.cjs` for the Apps Script tests and `node waitlist/verify-browser.cjs http://127.0.0.1:4173` against the local Jekyll preview for the mocked browser flow.
+The waitlist consent links to the draft privacy policy. Privacy, terms, and account deletion still need owner details and legal review. Run the release check after resolving all placeholders.
 
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 

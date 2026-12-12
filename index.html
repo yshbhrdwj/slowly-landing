@@ -707,8 +707,8 @@
             <p>
               Slowly is coming to iPhone first, as a beta through Apple’s
               TestFlight. <a href="#waitlist">Join the waitlist</a> and we’ll
-              email you an invite when a spot opens. There’s no Android version
-              yet.
+              send one email when Slowly Health launches. There’s no Android
+              version yet.
             </p>
           </details>
           <details>
@@ -747,15 +747,14 @@
           A little care.<br /><span>Every day. Slowly.</span>
         </h2>
         <p>
-          We’ll open the iPhone beta a few people at a time. <br />Leave your
-          email and we’ll write when there’s a spot for you.
+          Leave your email and we’ll let you know when Slowly Health launches on iPhone.
         </p>
         <form
           class="waitlist-form"
           id="waitlist-form"
           method="post"
-          data-contact-email="{{ site.contact_email }}"
-          action="https://script.google.com/macros/s/AKfycbxEaJu24PZ79sYP602FU760SIUuIb-Ak95fM9aV6oLQIS7QLVfxFfZAk8pKYIBR-wjNYA/exec"
+          data-endpoint="https://script.google.com/macros/s/AKfycbxEaJu24PZ79sYP602FU760SIUuIb-Ak95fM9aV6oLQIS7QLVfxFfZAk8pKYIBR-wjNYA/exec"
+          hidden
           novalidate
         >
           <label class="waitlist-label" for="waitlist-email">Email address</label>
@@ -771,7 +770,7 @@
               maxlength="254"
               required
               placeholder="you@example.com"
-              aria-describedby="waitlist-consent waitlist-status"
+              aria-describedby="waitlist-status waitlist-consent"
             />
             <button class="button" type="submit">Join the waitlist</button>
           </div>
@@ -781,14 +780,19 @@
               <input name="website" type="text" tabindex="-1" autocomplete="off"
             /></label>
           </div>
-          <input type="hidden" name="consent" value="waitlist-v1" />
-          <p class="waitlist-consent" id="waitlist-consent">
-            We’ll use your email only to invite you to the beta and tell you
-            when Slowly Health launches. Ask to be removed any time.
-            <a href="/privacy#waitlist">Privacy policy</a>.
-          </p>
           <p class="waitlist-status" id="waitlist-status" role="status"></p>
         </form>
+        <div id="waitlist-fallback">
+          <a class="button" href="mailto:{{ site.contact_email }}?subject=Slowly%20waitlist">
+            Join the waitlist by email <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="waitlist-consent" id="waitlist-consent">
+          We keep only your email address for one launch message.
+          Form signups go to a Google Sheet owned by Slowly Health. Email signups
+          go to our inbox. To be removed, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.
+          See the <a href="/privacy#waitlist">Privacy policy</a>.
+        </p>
         <p class="beta-contact">
           Questions? Write to
           <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.

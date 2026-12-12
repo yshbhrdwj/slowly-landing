@@ -1,49 +1,32 @@
-# Waitlist: Google Sheet + Apps Script
+# Waitlist setup
 
-The landing-page form posts the email to a Google Apps Script web app. The script
-checks it again, drops bots, and adds one row per new email to a Google Sheet you own.
-Cost: free. Export: File > Download > CSV in Google Sheets.
+The form submits to the Apps Script web app configured in `index.html`. The
+script stores one normalized email per signup in the `Waitlist` tab. It skips
+duplicates and honeypot submissions and limits the number of requests per minute.
 
-## Set it up (about 10 minutes, in your own Google account)
+## Verify before publishing
 
-1. Go to sheets.google.com and create a blank sheet. Name it "Slowly Health waitlist".
-2. In the sheet: Extensions > Apps Script.
-3. Delete what is in `Code.gs` and paste all of `waitlist/apps-script.gs`. Save.
-4. Deploy > New deployment > gear icon > Web app.
-   - Description: `waitlist v1`
-   - Execute as: **Me**
-   - Who has access: **Anyone** (this lets the public form post to it; it cannot read the sheet)
-5. Click Deploy, allow the permissions it asks for (it needs your Sheets only), and copy the
-   **Web app URL**. It looks like `https://script.google.com/macros/s/AKfy.../exec`.
-6. Send that URL back. It goes into `index.html` as the form's `action`
-   (replace `WAITLIST_ENDPOINT`). It is not a secret: anyone can see it in the page.
+The deployment URL came from draft PR #3. Its owner and target Sheet cannot be
+verified from Git. The owner should match the configured URL in Apps Script’s
+Manage deployments screen, confirm the target Sheet is owned by Slowly Health,
+and deploy the script in this directory. If the verified URL differs, update
+`index.html` before publication.
 
-The script creates a `Waitlist` tab with columns `email, joined_at, consent, source`
-on the first sign-up.
+1. In the Apps Script project settings, set the `WAITLIST_SHEET_ID` script
+   property to the ID of the private Slowly Health Sheet. The script opens this
+   Sheet explicitly because Apps Script web apps have no active spreadsheet.
+2. Deploy `apps-script.gs` as a web app that executes as the owner and accepts
+   public signups. Keep the Sheet shared only with authorized maintainers.
+3. Confirm that removal requests can reach the configured support address.
+4. After publication, Yash submits the first real signup and confirms a single
+   row with only an email. To fulfill a removal request, delete the matching row.
 
-## What it does
+## Local tests
 
-- Lower-cases and validates the email; rejects anything over 254 characters or starting
-  with `= + - @` (spreadsheet formula injection).
-- A hidden "website" field catches simple bots: they get a success reply and are not stored.
-  The page also ignores submits made less than 1.5 s after it loaded.
-- Stores each email once. New and repeat emails get the same reply, so the form never
-  reveals who is already on the list.
-- Caps the whole endpoint at 30 sign-ups a minute (Apps Script cannot see sender IPs).
-
-## Changing the script later
-
-Edit in Apps Script, then Deploy > Manage deployments > edit > Version: New version.
-That keeps the same URL. A brand-new deployment gets a new URL, which you would then
-have to update in `index.html`.
-
-## Removing someone
-
-Delete their row in the sheet. The privacy policy promises this on request to
-the site’s configured support address.
-
-## Test
+Start Jekyll locally as described in the root README. The browser test intercepts
+all Apps Script requests. The script tests use an in-memory Sheet.
 
 ```sh
-node waitlist/apps-script.test.cjs
+node --test waitlist/apps-script.test.cjs
+node waitlist/verify-browser.cjs http://127.0.0.1:4173
 ```

@@ -113,65 +113,73 @@
     const input = form.elements.email;
     const button = form.querySelector('button[type="submit"]');
     const status = document.getElementById("waitlist-status");
-    const endpoint = form.getAttribute("action");
-    const openedAt = Date.now();
     const show = (text, kind) => {
       status.textContent = text;
       status.dataset.kind = kind;
     };
+    const showInvalid = () => {
+      input.setAttribute("aria-invalid", "true");
+      show("Please check your email address. It should look like name@example.com.", "error");
+      input.focus();
+    };
+
     input.addEventListener("input", () => {
-      if (status.dataset.kind === "error") {
-        input.removeAttribute("aria-invalid");
-        show("", "");
-      }
+      input.removeAttribute("aria-invalid");
+      show("", "");
     });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (button.disabled) return;
+
       const email = input.value.trim();
       if (!input.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        input.setAttribute("aria-invalid", "true");
-        show("Please check your email address. It should look like name@example.com.", "error");
-        input.focus();
+        showInvalid();
         return;
       }
-      // Hidden field filled, or sent faster than a person can type: look done, send nothing.
-      if (form.elements.website.value || Date.now() - openedAt < 1500) {
-        show("You’re on the list. We’ll email you when there’s a spot.", "success");
+      if (form.elements.website.value) {
+        show("You’re on the list. We’ll email you when Slowly Health launches.", "success");
         return;
       }
-      if (!/^https?:\/\//.test(endpoint)) {
-        show(`Sign-up isn’t connected yet. Please email ${form.dataset.contactEmail} instead.`, "error");
+      if (!navigator.onLine) {
+        show("You’re offline. Reconnect and try again.", "error");
         return;
       }
+
       button.disabled = true;
       button.textContent = "Joining…";
       show("", "");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15_000);
       try {
-        const body = new URLSearchParams({
-          email,
-          website: "",
-          consent: form.elements.consent.value,
-          source: "landing",
+        const response = await fetch(form.dataset.endpoint, {
+          method: "POST",
+          body: new URLSearchParams({ email }),
+          signal: controller.signal,
         });
-        const response = await fetch(endpoint, { method: "POST", body });
+        if (!response.ok) throw new Error("Waitlist request failed");
         const result = await response.json();
-        if (result.ok) {
+        if (result.ok === true) {
           form.reset();
-          show(`You’re on the list. We’ll email ${email} when there’s a spot in the beta.`, "success");
+          show("You’re on the list. We’ll email you when Slowly Health launches.", "success");
         } else if (result.error === "invalid_email") {
-          input.setAttribute("aria-invalid", "true");
-          show("Please check your email address. It should look like name@example.com.", "error");
-          input.focus();
+          showInvalid();
         } else {
-          throw new Error(result.error);
+          throw new Error("Waitlist signup rejected");
         }
-      } catch (_) {
-        show(`That didn’t go through. Check your connection and try again, or email ${form.dataset.contactEmail}.`, "error");
+      } catch {
+        show(
+          navigator.onLine
+            ? "We couldn’t save your email. Please try again."
+            : "You’re offline. Reconnect and try again.",
+          "error",
+        );
       } finally {
+        clearTimeout(timeout);
         button.disabled = false;
         button.textContent = "Join the waitlist";
       }
     });
+    form.hidden = false;
+    document.getElementById("waitlist-fallback").hidden = true;
   }
 })();
