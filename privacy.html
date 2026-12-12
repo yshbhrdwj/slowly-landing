@@ -69,7 +69,7 @@
         <tr><td>Meal photos, voice answers and plan files, only when you choose to add them. We keep the estimate or the words, not the photo, recording or file itself. A progress or profile photo you add is kept until you delete it.</td><td>Estimating meals, answering by voice, importing your own plan</td></tr>
         <tr><td>A push token if you turn notifications on. Security events with your IP address and your device and app details (the user-agent). Request logs and error reports.</td><td>Notifications, security and keeping the service working</td></tr>
       </table>
-      <p>The app does not collect your location or contacts. It uses the camera, photos and microphone only when you choose to. There are no ads and no ad or analytics trackers. We do not sell your data.</p>
+      <p>The app does not collect your location or contacts. It uses the camera, photos and microphone only when you choose to. There are no ads or ad trackers. We do not sell your data.</p>
 
       <h2>Google Gemini, a third-party AI service</h2>
       <p>Workout and meal plans, meal estimates, the setup chat, voice transcription and plan imports are made by Google's Gemini API. <strong>We ask before any of your personal data first goes to Gemini, and nothing is sent unless you say yes.</strong> Your answer is stored on our servers with its date.</p>
@@ -80,7 +80,7 @@
       <p>Google handles this data under its Gemini API terms. <span class="todo">[LAWYER AND OWNER: confirm the paid-tier terms apply to this project, what they say about training and retention, and describe them here. Do not promise "no training" until confirmed.]</span></p>
 
       <h2>What your family can see</h2>
-      <p>Other members of your home see only what you allow, in the You tab, under Health and privacy: "What family can see". Nothing is shared until you answer the family sharing question. In that question, your plan, logs and Stride, Savour, Sip and Settle progress start ticked, so they are shared unless you untick them; your check-in answers start unticked. Your sleep hours are visible to family only while "See Settle &amp; sleep" is on. You can change any of these at any time. The family feed only ever shows wins you finished, never a miss.</p>
+      <p>Every switch starts off in the family sharing question. Family members see only the details you switch on and tap Share to confirm. If you have your own login, other family members never see your sleep hours. The "See Settle &amp; sleep" switch lets family see your Settle progress. An adult can see sleep logs for a profile they manage without its own login. You can change your choices in the You tab, under Health and privacy, then "What family can see". The family feed only shows completed wins.</p>
 
       <h2>Who else receives data</h2>
       <table>
@@ -91,7 +91,7 @@
         <tr><td>Google Firebase Cloud Messaging and Apple Push Notification service</td><td>Your push token and the notification's fixed text, if you turn notifications on. Notifications are never written by AI.</td></tr>
         <tr><td>Our email provider</td><td>Your email address, to send password reset codes. <span class="todo">[OWNER: name the email provider.]</span></td></tr>
         <tr><td>MSG91</td><td>An Indian phone number and a one-time code, only if you choose to verify a phone number</td></tr>
-        <tr><td>Sentry</td><td>Server error details without request bodies. <span class="todo">[OWNER: confirm whether Sentry is on, and its region; remove this row if it is off.]</span></td></tr>
+        <tr><td>Sentry</td><td>If configured on our servers, Sentry receives server error and performance details without request bodies. If configured in the app, it receives crash and error reports and performance measurements from a 5% sample of app traces. <span class="todo">[OWNER: confirm whether Sentry is on for the app and servers, and the region for each. Remove this row if both are off.]</span></td></tr>
         <tr><td>Google (Apps Script and Sheets)</td><td>Waitlist email addresses submitted through the website form</td></tr>
         <tr><td>GitHub Pages</td><td>Visitors' IP addresses, to serve this website</td></tr>
       </table>

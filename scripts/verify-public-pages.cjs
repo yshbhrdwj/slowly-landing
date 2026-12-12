@@ -5,6 +5,37 @@ const origin = process.argv[2];
 const contact = "support@slowly.health";
 const consentUrl = "/privacy#waitlist";
 
+async function verifyAppDisclosures(page) {
+  await page.goto(origin + "/privacy");
+  const family = await page.getByRole("heading", { name: "What your family can see" })
+    .locator("+ p").innerText();
+  const sentry = await page.getByRole("row", { name: /^Sentry\b/ }).innerText();
+
+  await page.goto(origin + "/delete-account");
+  const deleted = await page.getByRole("heading", { name: "What is deleted" })
+    .locator("+ p").innerText();
+  const kept = await page.getByRole("heading", { name: "What is kept" })
+    .locator("+ ul").innerText();
+
+  assert.deepEqual({
+    sharingRequiresOptIn: /every switch starts off/i.test(family) &&
+      /switch on and tap Share/i.test(family) && !/start ticked/i.test(family),
+    sleepHoursStayPrivate: /own login.*family members never see your sleep hours/i.test(family),
+    appSentryIsConditional: /if configured in the app.*crash.*performance.*5%/i.test(sentry),
+    auditAndPurchaseRecordsAreDisclosed: /IP address/.test(kept) &&
+      /device details/.test(kept) && /account ID/.test(kept) &&
+      /purchase.*refunds and tax/i.test(kept) && /billing account token and household link/i.test(kept),
+    familyAndCommunityCheersAreDeleted: /cheers you gave on family and community wins/i.test(deleted) &&
+      !/cheers.*family updates can remain/i.test(await page.locator("main").innerText()),
+  }, {
+    sharingRequiresOptIn: true,
+    sleepHoursStayPrivate: true,
+    appSentryIsConditional: true,
+    auditAndPurchaseRecordsAreDisclosed: true,
+    familyAndCommunityCheersAreDeleted: true,
+  });
+}
+
 async function verifyLegalPages(page) {
   const legalPages = [
     ["/privacy", "Privacy", "Privacy policy"],
@@ -37,6 +68,7 @@ async function verifyLegalPages(page) {
   await page.goto(origin);
   const consent = page.locator("#waitlist-consent").getByRole("link", { name: "Privacy policy" });
   assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
+  await verifyAppDisclosures(page);
 }
 
 async function verifyPages(browser) {
