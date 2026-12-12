@@ -23,6 +23,7 @@ async function verifyAppDisclosures(page) {
     .locator("+ p").innerText();
   const kept = await page.getByRole("heading", { name: "What is kept" })
     .locator("+ ul").innerText();
+  const deletionNotes = await page.locator("main .todo").allTextContents();
 
   assert.deepEqual({
     sharingRequiresOptIn: /every switch starts off/i.test(family) &&
@@ -54,6 +55,21 @@ async function verifyAppDisclosures(page) {
     auditAndPurchaseRecordsAreDisclosed: true,
     familyAndCommunityCheersAreDeleted: true,
   });
+
+  const backups = /^\[OWNER REVIEW: proposed up to 30 days for backups.*recovery.*Confirm the Atlas backup setting before publishing\./i;
+  const proposedPeriods = [
+    ["email deletion", deletionNotes, /^\[OWNER REVIEW: proposed .*within 30 days.*verify your identity/i],
+    ["server logs", ownerNotes, /^\[OWNER REVIEW: proposed 30 days for server logs.*Cloud Logging _Default/i],
+    ["error reports", ownerNotes, /^\[OWNER REVIEW: proposed 30 days if error reporting is enabled.*match.*server log.*disabled.*production/i],
+    ["privacy backups", ownerNotes, backups],
+    ["deletion backups", deletionNotes, backups],
+  ];
+  const missing = proposedPeriods
+    .filter(([, notes, pattern]) => !notes.some((note) => pattern.test(note)))
+    .map(([label]) => label);
+  assert.deepEqual(missing, [], "Missing highlighted owner-review periods");
+  const inApp = page.getByRole("note").filter({ hasText: "In the app:" });
+  assert.match(await inApp.innerText(), /sends your deletion request immediately/i);
 }
 
 async function verifyLegalPages(page) {
