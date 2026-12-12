@@ -9,7 +9,11 @@ async function verifyAppDisclosures(page) {
   await page.goto(origin + "/privacy");
   const family = await page.getByRole("heading", { name: "What your family can see" })
     .locator("+ p").innerText();
-  const sentry = await page.getByRole("row", { name: /^Sentry\b/ }).innerText();
+  const privacy = await page.locator("main").innerText();
+
+  await page.goto(origin + "/support");
+  const passwordHelp = await page.getByText("I forgot my password.", { exact: true })
+    .locator("..").innerText();
 
   await page.goto(origin + "/delete-account");
   const deleted = await page.getByRole("heading", { name: "What is deleted" })
@@ -21,7 +25,9 @@ async function verifyAppDisclosures(page) {
     sharingRequiresOptIn: /every switch starts off/i.test(family) &&
       /switch on and tap Share/i.test(family) && !/start ticked/i.test(family),
     sleepHoursStayPrivate: /own login.*family members never see your sleep hours/i.test(family),
-    appSentryIsConditional: /if configured in the app.*crash.*performance.*5%/i.test(sentry),
+    disabledSentryIsOmitted: !/\bSentry\b/i.test(privacy),
+    unavailablePasswordResetEmailIsDisclosed: !/email provider|to send password reset codes/i.test(privacy) &&
+      /password reset by email is currently unavailable/i.test(passwordHelp),
     auditAndPurchaseRecordsAreDisclosed: /IP address/.test(kept) &&
       /device details/.test(kept) && /account ID/.test(kept) &&
       /purchase.*refunds and tax/i.test(kept) && /billing account token and household link/i.test(kept),
@@ -30,7 +36,8 @@ async function verifyAppDisclosures(page) {
   }, {
     sharingRequiresOptIn: true,
     sleepHoursStayPrivate: true,
-    appSentryIsConditional: true,
+    disabledSentryIsOmitted: true,
+    unavailablePasswordResetEmailIsDisclosed: true,
     auditAndPurchaseRecordsAreDisclosed: true,
     familyAndCommunityCheersAreDeleted: true,
   });
