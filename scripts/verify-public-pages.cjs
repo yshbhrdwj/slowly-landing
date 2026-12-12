@@ -9,7 +9,10 @@ async function verifyAppDisclosures(page) {
   await page.goto(origin + "/privacy");
   const family = await page.getByRole("heading", { name: "What your family can see" })
     .locator("+ p").innerText();
-  const privacy = await page.locator("main").innerText();
+  const privacy = page.locator("main");
+  const policy = await privacy.innerText();
+  const ownerNotes = await privacy.locator(".todo").allTextContents();
+  const waitlistDestination = await privacy.locator("#waitlist + p + p").innerText();
 
   await page.goto(origin + "/support");
   const passwordHelp = await page.getByText("I forgot my password.", { exact: true })
@@ -25,9 +28,16 @@ async function verifyAppDisclosures(page) {
     sharingRequiresOptIn: /every switch starts off/i.test(family) &&
       /switch on and tap Share/i.test(family) && !/start ticked/i.test(family),
     sleepHoursStayPrivate: /own login.*family members never see your sleep hours/i.test(family),
-    disabledSentryIsOmitted: !/\bSentry\b/i.test(privacy),
-    unavailablePasswordResetEmailIsDisclosed: !/email provider|to send password reset codes/i.test(privacy) &&
+    sentryStatusIsDraftOnly: ownerNotes.some((note) =>
+      /^\[OWNER:.*Sentry.*disabled.*server and iOS.*shipped binary.*unchecked.*\]$/i.test(note)) &&
+      (policy.match(/\bSentry\b/gi) || []).length === 1,
+    passwordResetStatusIsDisclosed: ownerNotes.some((note) =>
+      /^\[OWNER:.*no app email provider or SMTP.*production.*password.reset.*unavailable.*\]$/i.test(note)) &&
       /password reset by email is currently unavailable/i.test(passwordHelp),
+    atlasRegionIsOpen: ownerNotes.some((note) => /^\[OWNER:.*MongoDB Atlas region.*unconfirmed.*\]$/i.test(note)),
+    inboxReceiptIsOpen: ownerNotes.some((note) => /^\[OWNER:.*support inbox receipt.*DNS change.*unconfirmed.*\]$/i.test(note)),
+    fallbackOpensEmailWithoutDeliveryPromise: /email signup link opens your email app/i.test(waitlistDestination) &&
+      !/goes to our inbox|reaches? (?:our|the) inbox/i.test(policy),
     auditAndPurchaseRecordsAreDisclosed: /IP address/.test(kept) &&
       /device details/.test(kept) && /account ID/.test(kept) &&
       /purchase.*refunds and tax/i.test(kept) && /billing account token and household link/i.test(kept),
@@ -36,8 +46,11 @@ async function verifyAppDisclosures(page) {
   }, {
     sharingRequiresOptIn: true,
     sleepHoursStayPrivate: true,
-    disabledSentryIsOmitted: true,
-    unavailablePasswordResetEmailIsDisclosed: true,
+    sentryStatusIsDraftOnly: true,
+    passwordResetStatusIsDisclosed: true,
+    atlasRegionIsOpen: true,
+    inboxReceiptIsOpen: true,
+    fallbackOpensEmailWithoutDeliveryPromise: true,
     auditAndPurchaseRecordsAreDisclosed: true,
     familyAndCommunityCheersAreDeleted: true,
   });
@@ -61,7 +74,7 @@ async function verifyLegalPages(page) {
   assert.match(await waitlist.locator("+ p").innerText(), /only your email address for one launch message/i);
   assert.match(
     await waitlist.locator("+ p + p").innerText(),
-    /Google Apps Script.*Google Sheet.*email signup link.*inbox/i,
+    /Google Apps Script.*Google Sheet/i,
   );
 
   for (const path of ["/", "/support", "/404.html", ...legalPages.map(([route]) => route)]) {
@@ -72,10 +85,10 @@ async function verifyLegalPages(page) {
     }
   }
 
-  await page.goto(origin);
-  const consent = page.locator("#waitlist-consent").getByRole("link", { name: "Privacy policy" });
-  assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
   await verifyAppDisclosures(page);
+  await page.goto(origin);
+  const consent = page.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
+  assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
 }
 
 async function verifyPages(browser) {
@@ -139,7 +152,7 @@ async function verifyPages(browser) {
     assert.equal(await waitlist.isVisible(), true);
     assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
-    const consent = noJs.locator("#waitlist-consent").getByRole("link", { name: "Privacy policy" });
+    const consent = noJs.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
     assert.equal(await consent.isVisible(), true);
     assert.equal(await consent.getAttribute("href"), consentUrl);
   } finally {

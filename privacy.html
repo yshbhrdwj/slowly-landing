@@ -50,7 +50,8 @@
 
       <h2 id="waitlist">The waitlist on this website</h2>
       <p>If you join the waitlist on slowly.health, we keep only your email address for one launch message.</p>
-      <p><strong>Where:</strong> The form sends your address through Google Apps Script to a Google Sheet owned by Slowly Health. If you use the email signup link, your email goes to our inbox.</p>
+      <p><strong>Where:</strong> The form sends your address through Google Apps Script to a Google Sheet owned by Slowly Health. The email signup link opens your email app with our support address filled in.</p>
+      <p><span class="todo">[OWNER: Support inbox receipt after the DNS change is unconfirmed.]</span></p>
       <p><strong>How long:</strong> until you ask us to remove it, or until we close the waitlist, whichever comes first.</p>
       <p><strong>To be removed:</strong> email <a href="mailto:{{ site.contact_email }}?subject=Remove%20me%20from%20the%20waitlist">{{ site.contact_email }}</a> from the address you joined with and use the subject "Remove me from the waitlist". We delete it from the list.</p>
 
@@ -85,7 +86,7 @@
       <h2>Who else receives data</h2>
       <table>
         <tr><th>Provider</th><th>What, and when</th></tr>
-        <tr><td>Google Cloud (hosting, in Mumbai, India) and MongoDB Atlas (database)</td><td>All the app data above. <span class="todo">[OWNER: confirm the MongoDB Atlas region.]</span></td></tr>
+        <tr><td>Google Cloud (hosting, in Mumbai, India) and MongoDB Atlas (database)</td><td>All the app data above. <span class="todo">[OWNER: The MongoDB Atlas region is unconfirmed.]</span></td></tr>
         <tr><td>Upstash (managed Redis)</td><td>Short-lived rate limits and request keys</td></tr>
         <tr><td>Google Gemini API</td><td>Only with your consent, as described above</td></tr>
         <tr><td>Google Firebase Cloud Messaging and Apple Push Notification service</td><td>Your push token and the notification's fixed text, if you turn notifications on. Notifications are never written by AI.</td></tr>
@@ -93,6 +94,8 @@
         <tr><td>Google (Apps Script and Sheets)</td><td>Waitlist email addresses submitted through the website form</td></tr>
         <tr><td>GitHub Pages</td><td>Visitors' IP addresses, to serve this website</td></tr>
       </table>
+      <p><span class="todo">[OWNER: No app email provider or SMTP is configured in the current production backend. Password-reset email delivery is unavailable.]</span></p>
+      <p><span class="todo">[OWNER: Sentry is disabled in production server and iOS configurations. The shipped binary remains unchecked.]</span></p>
       <p>We may disclose data if the law requires it. <span class="todo">[LAWYER: confirm that each provider gives equal protection (Apple guideline 5.1.1(i)), and add cross-border transfer wording for each country you launch in.]</span></p>
 
       <h2>Age</h2>
