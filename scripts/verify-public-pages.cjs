@@ -28,7 +28,15 @@ async function verifyAppDisclosures(page) {
   assert.deepEqual({
     sharingRequiresOptIn: /every switch starts off/i.test(family) &&
       /switch on and tap Share/i.test(family) && !/start ticked/i.test(family),
+    rosterDetailsVisibleWithSharingOff:
+      /name, age group, household role and whether you eat at home, even when all sharing switches are off/i.test(family) &&
+      !/see only the details you switch on/i.test(family),
     sleepHoursStayPrivate: /own login.*family members never see your sleep hours/i.test(family),
+    householdAccessForProfilesWithoutLogin:
+      /any adult in the same home can view a profile without its own login/i.test(family),
+    sleepLogsRequireAnAccount:
+      /sleep logs are saved only for members with their own login/i.test(family) &&
+      !/can see sleep logs for a profile they manage/i.test(family),
     sentryStatusIsDraftOnly: ownerNotes.some((note) =>
       /^\[OWNER:.*Sentry.*disabled.*server and iOS.*shipped binary.*unchecked.*\]$/i.test(note)) &&
       (policy.match(/\bSentry\b/gi) || []).length === 1,
@@ -46,7 +54,10 @@ async function verifyAppDisclosures(page) {
       !/cheers.*family updates can remain/i.test(await page.locator("main").innerText()),
   }, {
     sharingRequiresOptIn: true,
+    rosterDetailsVisibleWithSharingOff: true,
     sleepHoursStayPrivate: true,
+    householdAccessForProfilesWithoutLogin: true,
+    sleepLogsRequireAnAccount: true,
     sentryStatusIsDraftOnly: true,
     passwordResetStatusIsDisclosed: true,
     atlasRegionIsOpen: true,
