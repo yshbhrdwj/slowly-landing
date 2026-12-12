@@ -114,8 +114,11 @@ async function run() {
     assert.equal(await noJs.locator("#waitlist-form").isVisible(), false);
     const fallbackNotice = noJs.locator("#waitlist-fallback .waitlist-consent");
     assert.equal(await fallbackNotice.isVisible(), true);
-    assert.match(await fallbackNotice.innerText(), inboxCopy);
-    assert.doesNotMatch(await fallbackNotice.innerText(), /Google Sheet/i);
+    assert.equal(
+      (await fallbackNotice.innerText()).replace(/\s+/g, " ").trim(),
+      "We keep only your email address for one launch message. Email signups go to our inbox. To be removed, email support@slowly.health.",
+      "No-JavaScript waitlist notice",
+    );
     assert.equal(await fallbackNotice.getByRole("link").getAttribute("href"), "mailto:support@slowly.health");
 
     console.log("PASS: empty, invalid, success, server error, offline, honeypot, timeout, notice, launch wording and fallback in both JS modes");
