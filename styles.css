@@ -1865,6 +1865,7 @@ h2 {
   margin: 12px auto 0;
   font-size: 13px;
   line-height: 1.6;
+  text-align: center;
 }
 .waitlist-consent a {
   text-decoration: underline;
