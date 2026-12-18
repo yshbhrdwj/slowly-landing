@@ -87,7 +87,11 @@ DRAFT_MARKERS = ("REPLACE_WITH_", "[YOUR", "[LAWYER")
 
 
 def release_errors(site):
-    errors = []
+    errors = [
+        f"{relative}: missing from build"
+        for relative in (AASA, ASSET_LINKS)
+        if not (site / relative).is_file()
+    ]
     for page in sorted(site.rglob("*")):
         relative = page.relative_to(site).as_posix()
         if not page.is_file():
@@ -165,27 +169,31 @@ class PublicPagesTest(unittest.TestCase):
 
     def test_release_rules_reject_each_draft_marker_and_bad_team_id(self):
         fixtures = {
-            "forbidden domain": ("index.html", '<a href="https://SLOWLY.APP/">External site</a>'),
-            "replacement token": ("index.html", "REPLACE_WITH_EMAIL"),
-            "todo class": ("index.html", "<span class='draft todo'>Draft</span>"),
-            "owner placeholder": ("index.html", "[YOUR LEGAL NAME]"),
-            "reviewer placeholder": ("index.html", "[LAWYER: confirm scope]"),
+            "forbidden domain": (
+                "index.html", '<a href="https://SLOWLY.APP/">External site</a>',
+                "forbidden contact domain slowly.app",
+            ),
+            "replacement token": ("index.html", "REPLACE_WITH_EMAIL", "draft marker REPLACE_WITH_"),
+            "todo class": ("index.html", "<span class='draft todo'>Draft</span>", "draft todo class"),
+            "owner placeholder": ("index.html", "[YOUR LEGAL NAME]", "draft marker [YOUR"),
+            "reviewer placeholder": ("index.html", "[LAWYER: confirm scope]", "draft marker [LAWYER"),
             "Apple Team ID": (
-                ".well-known/apple-app-site-association",
+                AASA,
                 '{"applinks":{"details":[{"appIDs":["BAD.com.slowly.app"],'
                 '"components":[{"/":"/join/*"}]}]}}',
+                "invalid Apple Team ID or invite association",
             ),
+            "domain in CNAME": ("CNAME", "slowly.app", "forbidden contact domain slowly.app"),
         }
-        fixtures["domain in CNAME"] = ("CNAME", "slowly.app")
-        for issue, (relative, content) in fixtures.items():
+        for issue, (relative, content, expected) in fixtures.items():
             with self.subTest(issue=issue), tempfile.TemporaryDirectory() as directory:
                 fixture = Path(directory)
                 target = fixture / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8")
-                self.assertTrue(release_errors(fixture), issue)
+                self.assertIn(f"{relative}: {expected}", release_errors(fixture))
 
-    def test_release_rules_accept_real_format_app_ids_and_contact_domain(self):
+    def test_release_rules_require_both_app_link_files(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = Path(directory)
             (fixture / "index.html").write_text(
@@ -204,6 +212,15 @@ class PublicPagesTest(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(release_errors(fixture), [])
+
+            for relative in (AASA, ASSET_LINKS):
+                with self.subTest(missing=relative):
+                    path = fixture / relative
+                    content = path.read_bytes()
+                    path.unlink()
+                    errors = release_errors(fixture)
+                    path.write_bytes(content)
+                    self.assertEqual(errors, [f"{relative}: missing from build"])
 
 
 if __name__ == "__main__":
