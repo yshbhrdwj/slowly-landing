@@ -37,6 +37,13 @@ async function run() {
     const notice = page.locator("#waitlist-consent");
     await notice.waitFor();
     const noticeText = await notice.innerText();
+    const inboxCopy = /Email signups go to our inbox\./i;
+    assert.doesNotMatch(await page.locator("#waitlist").innerText(), inboxCopy);
+    assert.equal(
+      noticeText.replace(/\s+/g, " ").trim(),
+      "We keep only your email address, for one launch message. It goes into a Google Sheet owned by Slowly Health. To be removed, email support@slowly.health.",
+    );
+    assert.equal(await notice.getByRole("link").getAttribute("href"), "mailto:support@slowly.health");
     assert.match(noticeText, /only your email/i);
     assert.match(noticeText, /one launch message/i);
     assert.match(noticeText, /Google Sheet owned by Slowly Health/i);
@@ -113,9 +120,14 @@ async function run() {
     await fallback.waitFor({ timeout: 3000 });
     assert.match(await fallback.getAttribute("href"), /^mailto:support@slowly\.health\?/);
     assert.equal(await noJs.locator("#waitlist-form").isVisible(), false);
-    const fallbackNotice = noJs.locator("#waitlist-consent");
+    const fallbackNotice = noJs.locator("#waitlist-fallback .waitlist-consent");
     assert.equal(await fallbackNotice.isVisible(), true);
-    assert.match(await fallbackNotice.innerText(), /email signups go to our inbox/i);
+    assert.equal(
+      (await fallbackNotice.innerText()).replace(/\s+/g, " ").trim(),
+      "We keep only your email address for one launch message. Email signups go to our inbox. To be removed, email support@slowly.health.",
+      "No-JavaScript waitlist notice",
+    );
+    assert.equal(await fallbackNotice.getByRole("link").getAttribute("href"), "mailto:support@slowly.health");
 
     console.log("PASS: empty, invalid, success, server error, offline, honeypot, timeout, notice, launch wording and fallback in both JS modes");
   } finally {

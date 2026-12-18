@@ -114,7 +114,8 @@ async function verifyLegalPages(page) {
 
   await verifyAppDisclosures(page);
   await page.goto(origin);
-  const consent = page.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
+  const consent = page.locator("#waitlist-fallback + p.waitlist-consent").getByRole("link", { name: "Privacy policy" });
+  assert.equal(await consent.isVisible(), true);
   assert.equal(await consent.getAttribute("href", { timeout: 2000 }), consentUrl);
 }
 
@@ -142,6 +143,18 @@ async function verifyPages(browser) {
     assert.equal((await page.goto(origin + "/support")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Support", level: 1 }).count(), 1);
     assert.doesNotMatch(await page.locator("main").innerText(), /\b(?:free|no in-app purchases)\b/i);
+    assert.equal(await page.getByText(/We email you a code/i).count(), 0, "/support promises a password-reset email");
+    const passwordAnswer = page.getByText("I forgot my password.", { exact: true }).locator("..");
+    assert.equal(
+      await passwordAnswer.innerText(),
+      "I forgot my password. Password reset by email is currently unavailable. Email support@slowly.health.",
+      "Password-reset FAQ answer",
+    );
+    assert.equal(
+      await passwordAnswer.getByRole("link", { name: contact, exact: true }).getAttribute("href"),
+      `mailto:${contact}`,
+      "Password-reset FAQ support link",
+    );
     assert.equal(await page.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
     assert.equal((await page.goto(origin + "/404.html")).status(), 200);
     assert.equal(await page.getByRole("heading", { name: "Page not found" }).isVisible(), true);
@@ -179,7 +192,7 @@ async function verifyPages(browser) {
     assert.equal(await waitlist.isVisible(), true);
     assert.equal(await waitlist.getAttribute("href"), `mailto:${contact}?subject=Slowly%20waitlist`);
     assert.equal(await noJs.getByRole("link", { name: contact }).first().getAttribute("href"), `mailto:${contact}`);
-    const consent = noJs.locator("#waitlist-consent + p").getByRole("link", { name: "Privacy policy" });
+    const consent = noJs.locator("#waitlist-fallback + p.waitlist-consent").getByRole("link", { name: "Privacy policy" });
     assert.equal(await consent.isVisible(), true);
     assert.equal(await consent.getAttribute("href"), consentUrl);
   } finally {
