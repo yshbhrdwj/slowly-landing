@@ -2,6 +2,8 @@
 # Keep development tooling and review evidence out of the published site.
 contact_email: support@slowly.health
 
+legal_name: '[YOUR LEGAL NAME]'
+
 exclude:
   - assets/brand
   - README.md

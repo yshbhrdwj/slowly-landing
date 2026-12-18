@@ -26,6 +26,8 @@ Open `http://localhost:4173`. Deploy the repository root with the existing GitHu
 
 The homepage waitlist sends email addresses to Google Apps Script. See [waitlist setup and tests](waitlist/README.md) for the Sheet configuration and the deployment check. Without JavaScript, the waitlist link opens the visitor’s email app. `contact_email` in `_config.yml` supplies the support and fallback links.
 
+The waitlist consent links to the draft privacy policy. Privacy, terms, and account deletion still need owner details and legal review. Run the release check after resolving all placeholders.
+
 GitHub Pages publishes the root of `main` at `https://slowly.health/`. Canonical, Open Graph, social-image URLs, and `CNAME` use that verified production domain. `_config.yml` excludes development scripts and review artifacts from the deployed website.
 
 Existing brand source files remain available. Old meaningful section anchors continue to resolve near their replacement content. The page makes no public store, pricing, chat, or Watch release promises.
